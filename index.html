@@ -1,207 +1,410 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Temitope Abisola | Portfolio</title>
-
-    <!-- BOOTSTRAP 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- ICONS -->
-    <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
-
-    <!-- CUSTOM DARK BLUE CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070B16">
+  <title>Temitope Abisola | Data Analyst &amp; Data Scientist</title>
+  <meta name="description" content="Temitope Abisola: UK-based data analyst and data scientist. Data pipelines, Power BI dashboards, predictive models and MLOps.">
+  <meta property="og:title" content="Temitope Abisola | Data Analyst &amp; Data Scientist">
+  <meta property="og:description" content="Data pipelines, dashboards, predictive models and MLOps. Based in the United Kingdom.">
+  <meta property="og:image" content="https://maltigold.github.io/Portfolio/assets/imgs/temitope-portrait.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F6FFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top bluish-nav">
-    <div class="container">
-        <a class="navbar-brand fw-bold text-white" href="#"></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+<div class="progress" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><span class="orb orb--a"></span><span class="orb orb--b"></span><span class="grid"></span></div>
 
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="#service">Service</a></li>
-                <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- HEADER -->
-<header id="home" class="text-white text-center header-section">
-    <div class="container">
-        <img src="assets/imgs/temitope2.png" class="profile-img" alt="">
-        <h1 class="mt-4 fw-bold">Temitope Abisola</h1>
-        <p class="lead"> Data Analyst • Data Scientist • Machine Learning Engineer </p>
-    </div>
+<header class="nav" id="top">
+  <a class="nav__logo" href="#top" aria-label="Temitope Abisola, back to top">TA</a>
+  <nav aria-label="Main">
+    <ul class="nav__links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="assets/Temitope-Abisola-CV.pdf" download>Download CV</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
 </header>
 
-<!-- ABOUT -->
-<section id="about" class="section-padding">
-    <div class="container text-center text-white">
-        <h2 class="fw-bold">About Me</h2>
-        <p class="mt-3">
-            A Certified Data Scientist/Analyst and Machine Learning Engineer, skilled in Python, SQL, R,
-            and modern data tools for building predictive models, dashboards, and intelligent systems.
-         <p>I enjoy solving complex problems and developing data-driven solutions that create impact.</p>
+<main id="main">
 
-        <a href="./assets/imgs/TEMITOPE-ABISOLA.pdf" class="btn btn-primary mt-3" download>
-            Download CV
-        </a>
-    </div>
-</section>
-
-    
-<!-- SERVICES -->
-<section id="service" class="section-padding">
-    <div class="container text-center text-white">
-        
-        <h2 class="fw-bold mb-5">What I Do</h2>
-
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="service-box p-4">
-                    <i class="ti-bar-chart icon-lg"></i>
-                    <h5 class="mt-3">Data Analysis</h5>
-                    <p>Transform raw data into actionable business insights.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="service-box p-4">
-                    <i class="ti-desktop icon-lg"></i>
-                    <h5 class="mt-3">Machine Learning</h5>
-                    <p>Build predictive models and intelligent systems.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="service-box p-4">
-                    <i class="ti-pie-chart icon-lg"></i>
-                    <h5 class="mt-3">Data Visualisation</h5>
-                    <p>Create dashboards that communicate insights clearly.</p>
-                </div>
-            </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="pill"><span class="dot" aria-hidden="true"></span>Open to data roles in the UK</p>
+        <h1 class="hero__title">Hi, I'm <span class="grad">Temitope Abisola</span></h1>
+        <p class="hero__role">I work as a <span class="rotator" aria-live="polite">Data Analyst</span></p>
+        <p class="hero__lede">I turn messy business data into pipelines, dashboards and models that teams trust. Currently an IT Data Systems Analyst at Abbott, with an MSc in Data Science, building my MLOps skills.</p>
+        <div class="hero__actions">
+          <a class="btn btn--grad" href="#work">View my work</a>
+          <a class="btn btn--glass" href="#contact">Let's talk</a>
         </div>
+        <ul class="socials" aria-label="Find me online">
+          <li><a href="https://github.com/Maltigold" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/temitope-abisola" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
+          <li><a href="mailto:abisolatemitope38@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.3-.5 7.7 6.2L19.7 5H4.3ZM20 6.6l-7.37 5.94a1 1 0 0 1-1.26 0L4 6.6v11.9c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V6.6Z"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual">
+        <div class="portrait">
+          <div class="portrait__ring" aria-hidden="true"></div>
+          <img src="assets/imgs/temitope-portrait.jpg" alt="Portrait of Temitope Abisola" width="720" height="720">
+        </div>
+        <div class="chip chip--1"><span class="chip__icon">📊</span>Power BI dashboards</div>
+        <div class="chip chip--2"><span class="chip__icon">🐍</span>Python &amp; SQL</div>
+        <div class="chip chip--3"><span class="chip__icon">⚙️</span>MLOps in progress</div>
+      </div>
     </div>
-</section>
 
-<!-- PORTFOLIO -->
-<section id="portfolio" class="section-padding">
-    <div class="container text-center text-white">
-        <h2 class="fw-bold mb-5">Portfolio</h2>
+    <div class="wrap">
+      <ul class="stats reveal">
+        <li><strong data-count="5" data-suffix="+">5+</strong><span>years working with data</span></li>
+        <li><strong data-count="89" data-suffix="%">89%</strong><span>accuracy on BA purchase model</span></li>
+        <li><strong data-count="35" data-suffix="%">35%</strong><span>less manual reconciliation at Abbott</span></li>
+        <li><strong>MSc</strong><span>Data Science, Manchester Met</span></li>
+      </ul>
+    </div>
+  </section>
 
-        <div class="row g-4">
+  <!-- TOOLS MARQUEE -->
+  <div class="marquee" aria-label="Tools I use">
+    <div class="marquee__track">
+      <span>Python</span><span>SQL</span><span>Power BI</span><span>Azure Data Factory</span><span>scikit-learn</span><span>XGBoost</span><span>Tableau</span><span>MLflow</span><span>FastAPI</span><span>Docker</span><span>pandas</span><span>Power Query</span><span>R</span><span>Streamlit</span><span>SHAP</span><span>Excel</span>
+      <span aria-hidden="true">Python</span><span aria-hidden="true">SQL</span><span aria-hidden="true">Power BI</span><span aria-hidden="true">Azure Data Factory</span><span aria-hidden="true">scikit-learn</span><span aria-hidden="true">XGBoost</span><span aria-hidden="true">Tableau</span><span aria-hidden="true">MLflow</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">Docker</span><span aria-hidden="true">pandas</span><span aria-hidden="true">Power Query</span><span aria-hidden="true">R</span><span aria-hidden="true">Streamlit</span><span aria-hidden="true">SHAP</span><span aria-hidden="true">Excel</span>
+    </div>
+  </div>
 
-            <!-- Project 1 -->
-            <div class="col-md-4">
-                <div class="portfolio-card">
-                    <img src="assets/imgs/showroom.jpg" class="portfolio-thumb" alt="">
-                    <div class="portfolio-overlay">
-                        <h5>AutoTrader Car Sales Adverts Analysis</h5>
-                        <a href="https://github.com/Maltigold/AutoTrader-Car-Sales-Adverts-Analysis-" class="icon-link">
-                            <i class="ti-link"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+  <!-- ABOUT BENTO -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 id="about-title">About me</h2>
+        <p>From industrial chemistry to data science: I like finding the signal in noisy data and explaining it in plain language.</p>
+      </div>
 
-            <!-- Project 2 -->
-            <div class="col-md-4">
-                <div class="portfolio-card">
-                    <img src="assets/imgs/big data.jpg" class="portfolio-thumb" alt="">
-                    <div class="portfolio-overlay">
-                        <h5>Big Data Hypothesis</h5>
-                        <a href="https://github.com/Maltigold/Big-Data-Hypothesis" class="icon-link">
-                            <i class="ti-link"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+      <div class="bento">
+        <article class="card card--wide reveal">
+          <h3>What I do</h3>
+          <p>I build the data foundations that decisions rest on. That means integrating ERP and operational data, automating validation so reports are always audit-ready, designing Power BI dashboards managers actually open, and training models that predict what happens next.</p>
+          <div class="services">
+            <div><span class="svc-ic" aria-hidden="true">📈</span><strong>Data analysis</strong><small>SQL, Excel, Python</small></div>
+            <div><span class="svc-ic" aria-hidden="true">🧠</span><strong>Machine learning</strong><small>scikit-learn, XGBoost</small></div>
+            <div><span class="svc-ic" aria-hidden="true">🖥️</span><strong>Dashboards</strong><small>Power BI, Tableau</small></div>
+          </div>
+        </article>
 
-            <!-- Project 3 -->
-            <div class="col-md-4">
-                <div class="portfolio-card">
-                    <img src="assets/imgs/4.png" class="portfolio-thumb" alt="">
-                    <div class="portfolio-overlay">
-                        <h5>Proxy Machine Learning Models</h5>
-                        <a href="https://github.com/Maltigold/Proxy-Machine-Learning-Models-For-Explainability" class="icon-link">
-                            <i class="ti-link"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <article class="card card--accent reveal">
+          <h3>Currently</h3>
+          <p class="big">IT Data Systems Analyst at <strong>Abbott</strong></p>
+          <p class="muted">Clinical, operational and financial data pipelines with SQL and Azure Data Factory.</p>
+        </article>
 
-            <!-- Project 4 -->
-            <div class="col-md-4 mx-auto">
-                <div class="portfolio-card">
-                    <img src="assets/imgs/product_recommendation.png" class="portfolio-thumb" alt="">
-                    <div class="portfolio-overlay">
-                        <h5>Product Recommendation App</h5>
-                        <a href="https://github.com/Maltigold/Product-Recommendation-APP" class="icon-link">
-                            <i class="ti-link"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <article class="card reveal">
+          <h3>Learning</h3>
+          <ul class="tags"><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>CI/CD</li></ul>
+          <p class="muted">Building an end-to-end MLOps pipeline to take models from notebook to production.</p>
+        </article>
 
+        <article class="card reveal">
+          <h3>Education</h3>
+          <p><strong>MSc Data Science</strong><br><span class="muted">Manchester Metropolitan University, 2023</span></p>
+          <p class="gap"><strong>BSc Industrial Chemistry</strong><br><span class="muted">Oduduwa University, 2018</span></p>
+        </article>
+
+        <article class="card reveal">
+          <h3>Toolkit</h3>
+          <ul class="tags"><li>Python</li><li>SQL</li><li>R</li><li>Power BI</li><li>DAX</li><li>Tableau</li><li>Azure</li><li>AWS</li><li>Git</li><li>Jupyter</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head head--row reveal">
+        <div>
+          <h2 id="work-title">Featured projects</h2>
+          <p>Real questions, real data, code on GitHub.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="is-active" data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="ml" aria-pressed="false">Machine learning</button>
+          <button data-filter="analysis" aria-pressed="false">Analysis</button>
+          <button data-filter="app" aria-pressed="false">Apps</button>
+        </div>
+      </div>
+
+      <div class="projects">
+
+        <article class="project reveal" data-cat="analysis ml">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Scatter plot of car price falling as mileage rises, with a regression line">
+              <g class="axis"><line x1="30" y1="155" x2="305" y2="155"/><line x1="30" y1="12" x2="30" y2="155"/></g>
+              <text class="ax" x="300" y="172" text-anchor="end">Mileage</text>
+              <text class="ax" x="22" y="16" text-anchor="end" transform="rotate(-90 22 16)">Price</text>
+              <g class="pts"><circle cx="48" cy="30" r="4"/><circle cx="60" cy="48" r="4"/><circle cx="72" cy="36" r="4"/><circle cx="84" cy="58" r="4"/><circle cx="98" cy="54" r="4"/><circle cx="110" cy="72" r="4"/><circle cx="122" cy="64" r="4"/><circle cx="136" cy="82" r="4"/><circle cx="148" cy="76" r="4"/><circle cx="160" cy="94" r="4"/><circle cx="174" cy="88" r="4"/><circle cx="188" cy="104" r="4"/><circle cx="200" cy="98" r="4"/><circle cx="214" cy="114" r="4"/><circle cx="228" cy="110" r="4"/><circle cx="242" cy="126" r="4"/><circle cx="256" cy="120" r="4"/><circle cx="270" cy="136" r="4"/><circle cx="284" cy="132" r="4"/><circle cx="104" cy="40" r="4"/><circle cx="196" cy="78" r="4"/></g>
+              <line class="fit" x1="40" y1="36" x2="300" y2="140"/>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>Python</li><li>pandas</li><li>statsmodels</li></ul>
+            <h3>AutoTrader car sales analysis</h3>
+            <p>What drives a used car's asking price? Cleaned a large adverts dataset (group-wise imputation, IQR outlier removal) and fitted regression models on mileage, age and make.</p>
+            <a class="project__link" href="https://github.com/Maltigold/AutoTrader-Car-Sales-Adverts-Analysis-" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="analysis">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Box plots comparing spring and autumn bike ride durations in 2014">
+              <g class="axis"><line x1="30" y1="155" x2="305" y2="155"/></g>
+              <g class="box"><line class="whisk" x1="110" y1="34" x2="110" y2="142"/><rect x="75" y="66" width="70" height="54" rx="6"/><line class="med" x1="75" y1="92" x2="145" y2="92"/></g>
+              <g class="box box--alt"><line class="whisk" x1="215" y1="22" x2="215" y2="138"/><rect x="180" y="52" width="70" height="58" rx="6"/><line class="med" x1="180" y1="80" x2="250" y2="80"/></g>
+              <text class="ax" x="110" y="172" text-anchor="middle">Spring 2014</text>
+              <text class="ax" x="215" y="172" text-anchor="middle">Autumn 2014</text>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>Hypothesis testing</li><li>ONS data</li></ul>
+            <h3>Big data hypothesis testing</h3>
+            <p>Do people ride hired bikes longer in autumn than spring? Did more people die of asthma in autumn? Two statistical studies on London bike-hire and ONS data.</p>
+            <a class="project__link" href="https://github.com/Maltigold/Big-Data-Hypothesis" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ml">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="SHAP-style chart of how house features push a price prediction up or down">
+              <g class="axis"><line x1="160" y1="12" x2="160" y2="166"/></g>
+              <g class="ax"><text x="14" y="32">Overall quality</text><text x="14" y="62">House age</text><text x="14" y="92">Lot frontage</text><text x="14" y="122">Living area</text><text x="14" y="152">Garage cars</text></g>
+              <g class="bars"><rect x="160" y="20" width="140" height="16" rx="4"/><rect class="neg" x="104" y="50" width="56" height="16" rx="4"/><rect class="neg" x="118" y="80" width="42" height="16" rx="4"/><rect x="160" y="110" width="62" height="16" rx="4"/><rect x="160" y="140" width="34" height="16" rx="4"/></g>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>XGBoost</li><li>SHAP</li><li>LIME</li></ul>
+            <h3>Proxy models for explainable ML</h3>
+            <p>Can a simple model explain a complex one? Trained proxy models on XGBoost predictions for Ames Housing; the best decision-tree proxy explained 88% of the black-box variance.</p>
+            <a class="project__link" href="https://github.com/Maltigold/Proxy-Machine-Learning-Models-For-Explainability" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ml app">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Diagram of a selected product linked to three recommended products">
+              <g class="links"><line x1="90" y1="90" x2="230" y2="36"/><line x1="90" y1="90" x2="240" y2="94"/><line x1="90" y1="90" x2="226" y2="146"/></g>
+              <g class="nodes"><circle class="sel" cx="90" cy="90" r="30"/><circle cx="230" cy="36" r="20"/><circle cx="240" cy="94" r="22"/><circle cx="226" cy="146" r="18"/><circle class="faint" cx="300" cy="16" r="8"/><circle class="faint" cx="168" cy="160" r="9"/><circle class="faint" cx="170" cy="22" r="8"/></g>
+              <text class="node-label" x="90" y="94" text-anchor="middle">Yam</text>
+              <text class="ax" x="256" y="40">Plantain</text><text class="ax" x="268" y="98">Rice</text><text class="ax" x="250" y="150">Beans</text>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>Streamlit</li><li>scikit-learn</li></ul>
+            <h3>African food recommendation app</h3>
+            <p>Pick a product you like and get similar African food items, with prices and photos. A working Streamlit app backed by a saved scikit-learn recommender.</p>
+            <a class="project__link" href="https://github.com/Maltigold/Product-Recommendation-APP" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+      </div>
+      <p class="more reveal"><a class="btn btn--glass" href="https://github.com/Maltigold" target="_blank" rel="noopener">See all repositories on GitHub</a></p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 id="exp-title">Experience</h2>
+        <p>Data work across healthcare, manufacturing, retail, drinks and banking.</p>
+      </div>
+      <ol class="timeline">
+        <li class="reveal">
+          <div class="tl__card">
+            <div class="tl__top"><h3>IT Data Systems Analyst</h3><span class="date">Mar 2026 – now</span></div>
+            <p class="org">Abbott</p>
+            <p>Run enterprise data systems and ERP pipelines with SQL and Azure Data Factory. Built automated, audit-ready validation that cut manual reconciliation by 35% and processing time by 25%.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="tl__card">
+            <div class="tl__top"><h3>Data Analyst</h3><span class="date">May 2025 – Feb 2026</span></div>
+            <p class="org">GSM Automotive</p>
+            <p>Built Power BI dashboards on ERP and production data and automated reporting with Python and Power Query, cutting manual workload by 30%.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="tl__card">
+            <div class="tl__top"><h3>Data Science virtual experience</h3><span class="date">Oct 2024</span></div>
+            <p class="org">British Airways via Forage</p>
+            <p>Scraped and cleaned customer reviews and built a Random Forest model predicting purchase behaviour with 89% accuracy.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="tl__card">
+            <div class="tl__top"><h3>Customer Service Analyst</h3><span class="date">Oct 2023 – May 2024</span></div>
+            <p class="org">Superdrug</p>
+            <p>KPI dashboards in Power BI, Tableau and SQL that improved response times by 30% and cut recurring complaints by 15%.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="tl__card">
+            <div class="tl__top"><h3>MSc Data Science</h3><span class="date">2022 – 2023</span></div>
+            <p class="org">Manchester Metropolitan University</p>
+            <p>Machine learning, big data and statistical modelling.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="tl__card">
+            <div class="tl__top"><h3>Data Analyst</h3><span class="date">Aug 2020 – Sep 2022</span></div>
+            <p class="org">Stellar Beverages</p>
+            <p>Sales and HR analysis in SQL and Excel, plus Power BI dashboards with DAX, informing strategy behind a 65% revenue increase.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div class="contact__info">
+          <h2 id="contact-title">Let's build something with your data</h2>
+          <p class="muted">Hiring for a data role, or have a project in mind? Send a message and I'll get back to you within two working days.</p>
+          <ul class="contact__list">
+            <li><span class="ic" aria-hidden="true">✉️</span><a href="mailto:abisolatemitope38@gmail.com">abisolatemitope38@gmail.com</a></li>
+            <li><span class="ic" aria-hidden="true">📞</span><a href="tel:+447771053907">+44 7771 053907</a></li>
+            <li><span class="ic" aria-hidden="true">📍</span>United Kingdom</li>
+          </ul>
+          <a class="btn btn--glass" href="assets/Temitope-Abisola-CV.pdf" download>Download my CV (PDF)</a>
         </div>
 
-    </div>
-</section>
-
-    
-<!-- CONTACT -->
-<section id="contact" class="section-padding text-white">
-    <div class="container text-center">
-        <h2 class="fw-bold mb-4">Get In Touch</h2>
-
-        <form action="https://formspree.io/f/xzbngnaq" method="POST" class="contact-form mx-auto" style="max-width: 500px;">
-            <input name="email" type="email" class="form-control mb-3" placeholder="Your Email" required>
-            <textarea name="message" class="form-control mb-3" rows="5" placeholder="Message"></textarea>
-            <button class="btn btn-primary w-100">Send Message</button>
+        <form class="form" action="https://formspree.io/f/xzbngnaq" method="POST">
+          <div class="field"><input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="f-name">Your name</label></div>
+          <div class="field"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-email">Your email</label></div>
+          <div class="field"><textarea id="f-msg" name="message" rows="5" placeholder=" " required></textarea><label for="f-msg">Your message</label></div>
+          <button class="btn btn--grad" type="submit">Send message</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
         </form>
-
-        <div class="mt-4">
-            <p><i class="ti-location-pin me-2"></i>United Kingdom</p>
-            <p><i class="ti-mobile me-2"></i>+44 7771 053907</p>
-            <p><i class="ti-email me-2"></i>abisolatemitope38@gmail.com</p>
-        </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
-<footer class="text-center text-white py-3 bluish-footer">
-    <p>© <span id="year"></span> Temitope Abisola</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Temitope Abisola. Built with care in the UK.</p>
+    <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  </div>
 </footer>
 
-<!-- SCRIPTS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Scroll progress + nav shadow
+  const bar = document.querySelector('.progress');
+  const nav = document.querySelector('.nav');
+  const onScroll = () => {
+    const h = document.documentElement;
+    bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`;
+    nav.classList.toggle('is-scrolled', h.scrollTop > 20);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Mobile menu
+  const toggle = document.querySelector('.nav__toggle');
+  const links = document.getElementById('nav-links');
+  const setMenu = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav.classList.toggle('is-open', open);
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Rotating role
+  const roles = ['Data Analyst', 'Data Scientist', 'Power BI Developer', 'ML Engineer'];
+  const rot = document.querySelector('.rotator');
+  if (!reduce) {
+    let i = 0;
+    setInterval(() => {
+      rot.classList.add('out');
+      setTimeout(() => { i = (i + 1) % roles.length; rot.textContent = roles[i]; rot.classList.remove('out'); }, 350);
+    }, 2600);
+  }
+
+  // Reveal on scroll + count-up
+  const counters = document.querySelectorAll('[data-count]');
+  const countUp = el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(e.target);
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  // Card glow follows the cursor
+  document.querySelectorAll('.card, .project').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+
+  // Project filters
+  const btns = document.querySelectorAll('.filters button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    const f = b.dataset.filter;
+    document.querySelectorAll('.project').forEach(p => { p.hidden = !(f === 'all' || p.dataset.cat.split(' ').includes(f)); });
+  }));
+
+  // Send the form without leaving the page
+  const form = document.querySelector('.form');
+  const status = form.querySelector('.form__status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = "Message sent. I'll be in touch soon.";
+      status.className = 'form__status ok';
+    } catch {
+      status.textContent = "Your message didn't send. Check your connection and try again, or email me directly.";
+      status.className = 'form__status err';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send message';
+    }
+  });
+}
+</script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
