@@ -148,7 +148,7 @@
         <div class="skillcard reveal"><h3>Languages</h3><ul class="tags"><li>Python</li><li>SQL</li><li>R</li><li>DAX</li></ul></div>
         <div class="skillcard reveal"><h3>Data analysis</h3><ul class="tags"><li>pandas</li><li>NumPy</li><li>Advanced Excel</li><li>Power Query</li><li>Statistical testing</li></ul></div>
         <div class="skillcard reveal"><h3>Dashboards &amp; reporting</h3><ul class="tags"><li>Power BI</li><li>Tableau</li><li>Plotly</li><li>Matplotlib</li><li>Streamlit</li></ul></div>
-        <div class="skillcard reveal"><h3>Machine learning</h3><ul class="tags"><li>scikit-learn</li><li>XGBoost</li><li>SHAP &amp; LIME</li><li>Forecasting (Holt-Winters, SARIMA)</li><li>Clustering</li></ul></div>
+        <div class="skillcard reveal"><h3>Machine learning</h3><ul class="tags"><li>scikit-learn</li><li>XGBoost</li><li>SHAP &amp; LIME</li><li>Forecasting (Holt-Winters, SARIMA)</li><li>Clustering</li><li>Retrieval &amp; RAG</li></ul></div>
         <div class="skillcard reveal"><h3>MLOps &amp; deployment</h3><ul class="tags"><li>FastAPI</li><li>Docker</li><li>MLflow</li><li>GitHub Actions CI</li><li>pytest</li></ul></div>
         <div class="skillcard reveal"><h3>High-performance computing</h3><ul class="tags"><li>MPI (mpi4py)</li><li>Numba</li><li>Slurm</li><li>ARCHER2</li></ul></div>
         <div class="skillcard reveal"><h3>Cloud &amp; platforms</h3><ul class="tags"><li>Azure</li><li>AWS</li><li>Git &amp; GitHub</li><li>Jupyter</li><li>Salesforce</li><li>Jira</li></ul></div>
@@ -217,6 +217,29 @@
             <p>Which customers should get a retention offer? Compared three models (0.84 ROC-AUC), picked a decision threshold from the cost of offers, and served it as a FastAPI service that explains each prediction. Targeting saves £15.9k where offering everyone loses £14.4k. Tracked in MLflow, packaged in Docker, tested in CI.</p>
             <div class="project__links">
               <a class="project__link" href="https://github.com/Maltigold/customer-churn-prediction-api" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project reveal" data-cat="ml app">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Chat example: the question 'Which model had the lowest error?' is answered 'Holt-Winters cut forecast error by 17%', with a source chip pointing to the forecasting results">
+              <rect x="76" y="14" width="230" height="30" rx="15" fill="#4F6FFF"/>
+              <text x="191" y="33" text-anchor="middle" style="fill:#fff;font:600 11.5px var(--body)">Which model had the lowest error?</text>
+              <rect x="14" y="56" width="236" height="56" rx="14" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
+              <text x="28" y="79" style="fill:#EEF2FF;font:500 11.5px var(--body)">Holt-Winters cut monthly forecast</text>
+              <text x="28" y="97" style="fill:#EEF2FF;font:500 11.5px var(--body)">error by 17% against the baseline.</text>
+              <rect x="14" y="122" width="168" height="24" rx="12" fill="rgba(34,211,238,.08)" stroke="rgba(34,211,238,.45)"/>
+              <text x="98" y="138" text-anchor="middle" style="fill:#22D3EE;font:500 10.5px var(--body)">Demand forecasting › Results</text>
+              <text x="14" y="168" style="fill:rgba(255,255,255,.55);font:500 10.5px var(--body)">“Kubernetes?” → I couldn't find that in the documents.</text>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>Python</li><li>RAG</li><li>BM25</li><li>FastAPI</li><li>JavaScript</li></ul>
+            <h3>Document Q&amp;A chatbot</h3>
+            <p>Can a chatbot answer from documents without making things up? It finds the passages that match the question, quotes them with their source, and says when the documents don't cover it. I compared four retrievers on questions held back from tuning: the best answered 90% correctly. It also runs fully in the browser, so you can ask it about my work or your own files.</p>
+            <div class="project__links">
+              <a class="project__link" href="https://maltigold.github.io/document-qa-chatbot/" target="_blank" rel="noopener">Try the chatbot <span aria-hidden="true">↗</span></a>
+              <a class="project__link" href="https://github.com/Maltigold/document-qa-chatbot" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
