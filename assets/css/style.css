@@ -202,6 +202,21 @@ a { color: var(--cyan); }
 .project__body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.7rem 1.8rem; }
 .project__body h3 { font-size: 1.35rem; }
 .project__body p { margin-top: .7rem; color: var(--muted); font-size: 1rem; }
+.project__links { margin-top: auto; padding-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; align-items: baseline; }
+.project__links .project__link { margin-top: 0; padding-top: 0; }
+.project__link--muted { color: var(--muted) !important; font-weight: 500 !important; }
+.project__link--muted:hover { color: var(--text) !important; }
+.kpitile rect { fill: rgba(79,111,255,.14); stroke: rgba(123,147,255,.4); }
+.kpinum { fill: #fff; font: 700 15px var(--display); }
+.panel { fill: rgba(255,255,255,.03); stroke: rgba(255,255,255,.12); }
+.code { fill: #C7D2FF; font: 600 13px ui-monospace, Menlo, monospace; }
+.code.ok { fill: #34D399; }
+.track { fill: rgba(255,255,255,.08); }
+.risk { fill: #FB7185; }
+.reason rect { fill: #7B93FF; }
+.band { fill: rgba(34,211,238,.18); }
+.hist { stroke: rgba(255,255,255,.75); stroke-width: 2; stroke-linejoin: round; }
+.divider { stroke: rgba(255,255,255,.3); stroke-dasharray: 4 4; }
 .project__link { margin-top: auto; padding-top: 1.2rem; align-self: flex-start; color: var(--text); font-weight: 600; text-decoration: none; }
 .project__link span { display: inline-block; color: var(--cyan); transition: transform .2s; }
 .project__link:hover span { transform: translate(3px, -3px); }
@@ -211,7 +226,7 @@ a { color: var(--cyan); }
 .axis line { stroke: rgba(255,255,255,.22); stroke-width: 1.5; }
 .ax { fill: rgba(255,255,255,.66); font: 500 11px var(--body); }
 .pts circle { fill: #7B93FF; opacity: .9; }
-.fit { stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; }
+.fit { stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .box rect { fill: rgba(79,111,255,.25); stroke: #7B93FF; stroke-width: 2; }
 .box .whisk { stroke: #7B93FF; stroke-width: 2; }
 .box .med { stroke: #fff; stroke-width: 3; }

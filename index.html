@@ -142,10 +142,11 @@
       <div class="head head--row reveal">
         <div>
           <h2 id="work-title">Featured projects</h2>
-          <p>Real questions, real data, code on GitHub.</p>
+          <p>Real questions, real data. Open the live dashboards or read the code on GitHub.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter projects">
           <button class="is-active" data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="dashboard" aria-pressed="false">Dashboards</button>
           <button data-filter="ml" aria-pressed="false">Machine learning</button>
           <button data-filter="analysis" aria-pressed="false">Analysis</button>
           <button data-filter="app" aria-pressed="false">Apps</button>
@@ -153,6 +154,91 @@
       </div>
 
       <div class="projects">
+
+        <article class="project reveal" data-cat="dashboard analysis">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Mini dashboard with KPI tiles, monthly sales bars and a profit line">
+              <g class="kpitile"><rect x="14" y="10" width="92" height="38" rx="8"/><rect x="114" y="10" width="92" height="38" rx="8"/><rect x="214" y="10" width="92" height="38" rx="8"/></g>
+              <text class="kpinum" x="24" y="36">$2.30M</text><text class="kpinum" x="124" y="36">12.5%</text><text class="kpinum" x="224" y="36">8.0%</text>
+              <g class="axis"><line x1="14" y1="166" x2="306" y2="166"/></g>
+              <g class="bars"><rect x="20" y="132" width="14" height="34" rx="2"/><rect x="40" y="146" width="14" height="20" rx="2"/><rect x="60" y="112" width="14" height="54" rx="2"/><rect x="80" y="126" width="14" height="40" rx="2"/><rect x="100" y="122" width="14" height="44" rx="2"/><rect x="120" y="118" width="14" height="48" rx="2"/><rect x="140" y="120" width="14" height="46" rx="2"/><rect x="160" y="110" width="14" height="56" rx="2"/><rect x="180" y="84" width="14" height="82" rx="2"/><rect x="200" y="100" width="14" height="66" rx="2"/><rect x="220" y="66" width="14" height="100" rx="2"/><rect x="240" y="78" width="14" height="88" rx="2"/><rect x="260" y="92" width="14" height="74" rx="2"/><rect x="280" y="70" width="14" height="96" rx="2"/></g>
+              <polyline class="fit" fill="none" points="27,156 47,160 67,150 87,154 107,152 127,150 147,151 167,147 187,138 207,144 227,132 247,136 267,140 287,130"/>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>Python</li><li>SQL</li><li>Plotly</li><li>Dashboard</li></ul>
+            <h3>Sales performance dashboard</h3>
+            <p>Where does a retailer make and lose money? Untangled a messy export of three merged tables, analysed 9,994 orders in pandas and SQL, and built a filterable dashboard. Found that discounts over 20% run at a loss and the West has a 15% return rate.</p>
+            <div class="project__links">
+              <a class="project__link" href="https://maltigold.github.io/sales-performance-dashboard/" target="_blank" rel="noopener">Open live dashboard <span aria-hidden="true">↗</span></a>
+              <a class="project__link project__link--muted" href="https://github.com/Maltigold/sales-performance-dashboard" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ml app">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="API response showing a churn probability bar and the top reasons">
+              <rect class="panel" x="14" y="10" width="292" height="160" rx="10"/>
+              <text class="code" x="28" y="34">POST /predict</text><text class="code ok" x="250" y="34">200</text>
+              <text class="ax" x="28" y="62">churn probability</text>
+              <rect class="track" x="28" y="70" width="264" height="14" rx="7"/><rect class="risk" x="28" y="70" width="236" height="14" rx="7"/>
+              <text class="kpinum" x="268" y="62" text-anchor="end">0.90</text>
+              <text class="ax" x="28" y="108">top reasons</text>
+              <g class="reason"><rect x="28" y="116" width="150" height="10" rx="5"/><rect x="28" y="134" width="138" height="10" rx="5"/><rect x="28" y="152" width="64" height="10" rx="5"/></g>
+              <text class="ax" x="186" y="125">month-to-month</text><text class="ax" x="174" y="143">short tenure</text><text class="ax" x="100" y="161">monthly charges</text>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>XGBoost</li><li>SHAP</li><li>FastAPI</li><li>MLflow</li><li>Docker</li></ul>
+            <h3>Customer churn prediction API</h3>
+            <p>Which customers should get a retention offer? Compared three models (0.84 ROC-AUC), picked a decision threshold from the cost of offers, and served it as a FastAPI service that explains each prediction. Targeting saves £15.9k where offering everyone loses £14.4k. Tracked in MLflow, packaged in Docker, tested in CI.</p>
+            <div class="project__links">
+              <a class="project__link" href="https://github.com/Maltigold/customer-churn-prediction-api" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ml analysis">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Sales history line followed by a forecast with a shaded prediction interval">
+              <g class="axis"><line x1="14" y1="166" x2="306" y2="166"/></g>
+              <polygon class="band" points="212,120 226,140 240,86 254,104 268,104 282,58 296,40 296,92 282,104 268,132 254,132 240,118 226,156 212,146"/>
+              <polyline class="hist" fill="none" points="16,148 26,158 36,118 46,140 56,142 66,134 76,136 86,140 96,100 106,138 116,104 126,108 136,146 146,152 156,126 166,132 176,98 186,112 196,74 206,96"/>
+              <polyline class="fit" fill="none" points="206,96 212,134 226,148 240,102 254,118 268,118 282,82 296,64"/>
+              <line class="divider" x1="208" y1="14" x2="208" y2="166"/>
+              <text class="ax" x="24" y="26">actual</text><text class="ax" x="216" y="26">2019 forecast</text>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>Holt-Winters</li><li>SARIMA</li><li>scikit-learn</li><li>Time series</li></ul>
+            <h3>Sales demand forecasting</h3>
+            <p>Which forecasting method actually works? Backtested five models a full year ahead, twice. Holt-Winters cut monthly error by 17% against the "same month last year" baseline and forecast quarters within 13%. SARIMA and machine learning both lost.</p>
+            <div class="project__links">
+              <a class="project__link" href="https://maltigold.github.io/sales-demand-forecasting/" target="_blank" rel="noopener">Open live results <span aria-hidden="true">↗</span></a>
+              <a class="project__link project__link--muted" href="https://github.com/Maltigold/sales-demand-forecasting" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="dashboard ml">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Bar chart of attrition rate by job role with a company average line">
+              <g class="ax"><text x="118" y="30" text-anchor="end">Sales Rep</text><text x="118" y="56" text-anchor="end">Lab Technician</text><text x="118" y="82" text-anchor="end">HR</text><text x="118" y="108" text-anchor="end">Sales Executive</text><text x="118" y="134" text-anchor="end">Scientist</text><text x="118" y="160" text-anchor="end">Manager</text></g>
+              <g class="bars"><rect class="neg" x="126" y="18" width="172" height="16" rx="3"/><rect class="neg" x="126" y="44" width="103" height="16" rx="3"/><rect class="neg" x="126" y="70" width="100" height="16" rx="3"/><rect class="neg" x="126" y="96" width="76" height="16" rx="3"/><rect x="126" y="122" width="69" height="16" rx="3"/><rect x="126" y="148" width="21" height="16" rx="3"/></g>
+              <line class="divider" x1="196" y1="10" x2="196" y2="170"/>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>Python</li><li>scikit-learn</li><li>Plotly</li><li>Dashboard</li></ul>
+            <h3>HR attrition analytics</h3>
+            <p>Why do employees leave? Built an HR dashboard and a risk model that deliberately excludes age, gender and marital status. Overtime raises the odds of leaving 4.5 times, and the model's top 10% of flagged staff contains 41% of actual leavers.</p>
+            <div class="project__links">
+              <a class="project__link" href="https://maltigold.github.io/hr-attrition-analytics/" target="_blank" rel="noopener">Open live dashboard <span aria-hidden="true">↗</span></a>
+              <a class="project__link project__link--muted" href="https://github.com/Maltigold/hr-attrition-analytics" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
 
         <article class="project reveal" data-cat="analysis ml">
           <div class="project__visual">
