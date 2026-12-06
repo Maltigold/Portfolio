@@ -130,7 +130,7 @@
 
         <article class="card reveal">
           <h3>Toolkit</h3>
-          <ul class="tags"><li>Python</li><li>SQL</li><li>R</li><li>Power BI</li><li>DAX</li><li>Tableau</li><li>Azure</li><li>AWS</li><li>Git</li><li>Jupyter</li></ul>
+          <ul class="tags"><li>Python</li><li>SQL</li><li>R</li><li>Power BI</li><li>DAX</li><li>Tableau</li><li>MPI</li><li>Numba</li><li>Azure</li><li>AWS</li><li>Git</li><li>Jupyter</li></ul>
         </article>
       </div>
     </div>
@@ -149,6 +149,7 @@
           <button data-filter="dashboard" aria-pressed="false">Dashboards</button>
           <button data-filter="ml" aria-pressed="false">Machine learning</button>
           <button data-filter="analysis" aria-pressed="false">Analysis</button>
+          <button data-filter="hpc" aria-pressed="false">HPC</button>
           <button data-filter="app" aria-pressed="false">Apps</button>
         </div>
       </div>
@@ -236,6 +237,24 @@
             <div class="project__links">
               <a class="project__link" href="https://maltigold.github.io/hr-attrition-analytics/" target="_blank" rel="noopener">Open live dashboard <span aria-hidden="true">↗</span></a>
               <a class="project__link project__link--muted" href="https://github.com/Maltigold/hr-attrition-analytics" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="hpc">
+          <div class="project__visual">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Chart of speed-up: Python loop 1x, NumPy 13x, Numba 101x, and MPI on 4 processes 5.2x faster again">
+              <g class="ax"><text x="14" y="34">Python loop</text><text x="14" y="70">NumPy</text><text x="14" y="106">Numba JIT</text><text x="14" y="142">+ MPI, 4 procs</text></g>
+              <g class="bars"><rect x="110" y="22" width="6" height="18" rx="3"/><rect x="110" y="58" width="42" height="18" rx="3"/><rect x="110" y="94" width="150" height="18" rx="3"/><rect class="neg" x="110" y="130" width="196" height="18" rx="3"/></g>
+              <text class="kpinum" x="124" y="36" style="font-size:12px">1x</text><text class="kpinum" x="160" y="72" style="font-size:12px">13x</text><text class="kpinum" x="268" y="108" style="font-size:12px">101x</text><text class="node-label" x="296" y="144" text-anchor="end" style="font-size:12px">5.2x more</text>
+            </svg>
+          </div>
+          <div class="project__body">
+            <ul class="tags tags--sm"><li>MPI</li><li>Numba</li><li>HPC</li><li>Slurm</li></ul>
+            <h3>Parallel computing and scaling (HPC)</h3>
+            <p>Reproduced my MSc ARCHER2 supercomputer coursework on my own laptop: the same trapezoidal integration in Python, NumPy, Numba and MPI. Compiling the loop gave a 101× speed-up, MPI on 4 processes another 5.2×, and I re-tested an unexpected super-linear result and explained it (a hybrid laptop CPU) instead of claiming it as a win.</p>
+            <div class="project__links">
+              <a class="project__link" href="https://github.com/Maltigold/parallel-integration-hpc" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
