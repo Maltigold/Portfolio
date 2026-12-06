@@ -246,6 +246,11 @@ a { color: var(--cyan); }
 .skillcard { padding: 1.4rem 1.5rem; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--stroke); }
 .skillcard h3 { font-size: 1.02rem; margin-bottom: .9rem; }
 .skillcard .tags { margin: 0; }
+.edugrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.educard { padding: 1.5rem 1.7rem; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--stroke); }
+.edu__desc { margin-top: .6rem; color: var(--muted); font-size: 1rem; }
+.edu__desc strong { color: var(--text); font-weight: 600; }
+@media (max-width: 780px) { .edugrid { grid-template-columns: 1fr; } }
 .certs { margin-top: 2.6rem; max-width: 860px; }
 .certs__title { font-size: 1.3rem; margin-bottom: 1rem; }
 .certlist { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
