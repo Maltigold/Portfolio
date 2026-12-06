@@ -241,6 +241,21 @@ a { color: var(--cyan); }
 .node-label { fill: #061018; font: 700 13px var(--body); }
 
 /* ---------- Timeline ---------- */
+/* ---------- Skills & certifications ---------- */
+.skillgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.skillcard { padding: 1.4rem 1.5rem; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--stroke); }
+.skillcard h3 { font-size: 1.02rem; margin-bottom: .9rem; }
+.skillcard .tags { margin: 0; }
+.certs { margin-top: 2.6rem; max-width: 860px; }
+.certs__title { font-size: 1.3rem; margin-bottom: 1rem; }
+.certlist { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.certlist li { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: 1.1rem 1.4rem; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--stroke); }
+.certname { font-weight: 600; }
+.certorg { grid-column: 1; color: var(--muted); font-size: .95rem; }
+.certdate { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: .85rem; color: #34D399; padding: .25rem .75rem; border-radius: 999px; background: rgba(52,211,153,.1); white-space: nowrap; }
+.certdate.is-progress { color: var(--amber); background: rgba(245,177,76,.12); }
+@media (max-width: 1000px) { .skillgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .skillgrid { grid-template-columns: 1fr; } .certlist li { grid-template-columns: 1fr; } .certdate { grid-column: 1; grid-row: auto; justify-self: start; } }
 .timeline { list-style: none; margin: 0; padding: 0; position: relative; max-width: 860px; }
 .timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--blue), var(--cyan), transparent); }
 .timeline > li { position: relative; padding-left: 3rem; margin-bottom: 1.1rem; }
