@@ -43,7 +43,7 @@
       <h1>Big data hypothesis testing</h1>
       <p class="lede">Do Londoners ride hired bikes for longer in autumn than in spring? Did more people die of asthma in autumn? Two common claims, tested on public data with Apache Spark.</p>
       <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/Big-Data-Hypothesis" target="_blank" rel="noopener">View the notebooks <span aria-hidden="true">↗</span></a></div>
-      <ul class="cs-stats"><li><strong>8.9M</strong><span>London bike-hire journeys under 30 minutes</span></li><li><strong>25.5 vs 22.5</strong><span>minutes: average ride, spring (March to June) against autumn</span></li><li><strong>273 vs 271</strong><span>asthma deaths, spring against autumn 2014</span></li></ul>
+      <ul class="cs-stats"><li><strong>8.9M</strong><span>London bike-hire journeys under 30 minutes</span></li><li><strong>25.3 vs 22.5</strong><span>minutes: average ride, spring against autumn</span></li><li><strong>273 vs 271</strong><span>asthma deaths, spring against autumn 2014</span></li></ul>
     </div>
   </section>
 
@@ -62,12 +62,12 @@
         <ol class="cs-steps"><li>Set up Apache Spark in Google Colab and loaded all of the 2014 journey files into one Spark DataFrame.</li><li>Checked the ride durations: 32,353 rides lasted zero seconds, and 0.02% lasted more than three days.</li><li>Ranked stations by total riding time, then compared the average ride duration in spring and in autumn.</li><li>Loaded the ONS asthma table into Spark, cleaned its headers and layout, extracted 2014 by month, and compared spring with autumn.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/big-data-hypothesis-testing/asthma_2014.png" alt="Asthma deaths by month in 2014, with spring and autumn highlighted (redrawn from the ONS data)" width="1500" height="690" loading="lazy"><figcaption>Asthma deaths by month in 2014, with spring and autumn highlighted (redrawn from the ONS data)</figcaption></figure>
         <h2>What I found</h2>
-        <ul><li>Bikes: the claim is not supported. The average ride was about 25.5 minutes from March to June and 22.5 minutes in autumn, so spring rides were longer.</li><li>Hyde Park Corner, Black Lion Gate and Speakers&#x27; Corner had the most total riding time, all of them around Hyde Park.</li><li>Asthma: the claim is not supported either. January had the most deaths (108) and June the fewest (65); spring and autumn were almost identical, at 273 and 271 deaths.</li></ul>
+        <ul><li>Bikes: the claim is not supported. The average ride was about 25.3 minutes in spring and 22.5 minutes in autumn, so spring rides were longer.</li><li>Hyde Park Corner, Black Lion Gate and Speakers&#x27; Corner had the most total riding time, all of them around Hyde Park.</li><li>Asthma: the claim is not supported either. January had the most deaths (108) and June the fewest (65); spring and autumn were almost identical, at 273 and 271 deaths.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/big-data-hypothesis-testing/bike_durations.png" alt="How long rides last: journeys under 30 minutes, in seconds" width="567" height="428" loading="lazy"><figcaption>How long rides last: journeys under 30 minutes, in seconds</figcaption></figure>
         <h2>Honest limits</h2>
-        <p>Both notebooks compare averages and totals without a formal significance test. Both originally filtered spring as months 3 to 6, which included June. I have corrected this: the asthma notebook now gives 273 spring deaths against 271 in autumn (it previously said 338), and the bike filter is now March to May, but the bike averages above still come from the original run and need re-running on the full Transport for London data. An average ride time is also pulled up by a few very long rentals.</p>
+        <p>Both notebooks compare averages and totals without a formal significance test. Both originally filtered spring as months 3 to 6, which included June. I have corrected and re-run them: asthma deaths are now 273 in spring against 271 in autumn (previously reported as 338), and the average spring ride is 25.3 minutes (previously 25.5). Neither conclusion changed. An average ride time is also pulled up by a few very long rentals.</p>
         <h2>Next steps</h2>
-        <p>Re-run the bike comparison with the corrected months, add a significance test (for example Mann-Whitney for ride times), compare medians as well as averages, and look at all 14 years of asthma data rather than a single year.</p>
+        <p>Add a significance test (for example Mann-Whitney for ride times), compare medians as well as averages, and look at all 14 years of asthma data rather than a single year.</p>
         <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/Big-Data-Hypothesis" target="_blank" rel="noopener">View the notebooks <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
