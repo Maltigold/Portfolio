@@ -372,3 +372,33 @@ a { color: var(--cyan); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Case studies ---------- */
+.cs-hero { padding-bottom: 1rem; }
+.cs-kicker { color: var(--cyan); font-weight: 600; font-size: .95rem; margin-bottom: .8rem; }
+.cs-hero h1 { max-width: 20ch; }
+.cs-hero .cta-row { margin-top: 1.8rem; }
+.cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 2.6rem 0 0; }
+.cs-stats li { padding: 1.3rem 1.4rem; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--stroke); }
+.cs-stats strong { display: block; font: 700 2rem/1.1 var(--display); color: var(--blue); }
+.cs-stats span { display: block; margin-top: .4rem; color: var(--muted); font-size: .95rem; }
+.cs-body { padding-top: 2rem; }
+.cs-layout { display: grid; grid-template-columns: 220px minmax(0, 44rem); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.cs-side { position: sticky; top: 110px; padding-top: 3rem; }
+.cs-side h2 { font-size: 1rem; margin-bottom: .8rem; }
+.cs-layout .longread h2:first-child { margin-top: 2.6rem; }
+.cs-steps { margin: 1rem 0 0; padding-left: 1.4rem; color: #1F2430; font-size: 1.08rem; line-height: 1.7; }
+.cs-steps li { margin-bottom: .6rem; padding-left: .3rem; }
+.cs-steps li::marker { color: var(--blue); font-weight: 700; }
+.cs-fig { margin: 2.2rem 0 0; }
+.cs-fig img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--stroke); background: #fff; }
+.cs-fig figcaption { margin-top: .6rem; color: var(--muted); font-size: .92rem; }
+.cs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: 4rem; }
+.cs-pager a { display: block; padding: 1.2rem 1.4rem; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--stroke); text-decoration: none; color: var(--text); transition: border-color .2s; }
+.cs-pager a:hover { border-color: rgba(47, 84, 235, .4); }
+.cs-pager small { display: block; color: var(--muted); font-size: .85rem; }
+.cs-pager span { display: block; margin-top: .25rem; font: 600 1.05rem var(--display); }
+.cs-pager .next { text-align: right; }
+.project__link--case { color: var(--blue) !important; }
+@media (max-width: 900px) { .cs-layout { grid-template-columns: 1fr; } .cs-side { position: static; padding-top: 0; } }
+@media (max-width: 640px) { .cs-stats { grid-template-columns: 1fr; } .cs-pager { grid-template-columns: 1fr; } .cs-pager .next { text-align: left; } }

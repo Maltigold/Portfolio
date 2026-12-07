@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Sales performance dashboard | Case study | Temitope Abisola</title>
+  <meta name="description" content="Where is this retailer making money, and where is it losing it? Interactive dashboards in Power BI and on the web.">
+  <meta property="og:title" content="Sales performance dashboard | Case study | Temitope Abisola">
+  <meta property="og:description" content="Where is this retailer making money, and where is it losing it? Interactive dashboards in Power BI and on the web.">
+  <meta property="og:image" content="https://maltigold.github.io/Portfolio/assets/imgs/temitope-portrait.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F6FFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__logo" href="../index.html" aria-label="Temitope Abisola, home">TA</a>
+  <nav aria-label="Main">
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="../assets/Temitope-Abisola-CV.pdf" download>Download CV</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<main id="main">
+  <section class="page-hero cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <p class="cs-kicker">Case study · Dashboards · Power BI</p>
+      <h1>Sales performance dashboard</h1>
+      <p class="lede">Where is this retailer making money, and where is it losing it? Interactive dashboards in Power BI and on the web.</p>
+      <div class="cta-row"><a class="btn btn--grad" href="https://maltigold.github.io/sales-performance-dashboard/" target="_blank" rel="noopener">Open the live dashboard <span aria-hidden="true">↗</span></a><a class="btn btn--glass" href="https://github.com/Maltigold/sales-performance-dashboard" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      <ul class="cs-stats"><li><strong>9,994</strong><span>order lines analysed</span></li><li><strong>−15%</strong><span>margin on 21–40% discounts</span></li><li><strong>15.3%</strong><span>of West orders returned</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section cs-body">
+    <div class="wrap cs-layout">
+      <aside class="cs-side">
+        <h2>Tools</h2>
+        <ul class="tags tags--sm"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Python</li><li>pandas</li><li>SQL</li><li>Plotly</li></ul>
+      </aside>
+      <div class="longread">
+        <h2>The question</h2>
+        <p>A US office-supplies retailer is growing, but is the growth profitable everywhere? Management needs to know which products, regions and pricing decisions make money, and which quietly lose it.</p>
+        <h2>The data</h2>
+        <p>The Sample Superstore dataset: 9,994 order lines from January 2015 to December 2018, covering 5,009 orders, 793 customers and 4 regions. The raw file turned out to be three spreadsheet tabs pasted into one (orders, regional managers and returns), so the first job was splitting them apart and checking the result: no duplicates, no missing values, and no orders shipped before they were placed.</p>
+        <h2>What I did</h2>
+        <ol class="cs-steps"><li>Cleaned the data in Python and added ship days, margin, a returned flag and the regional manager to each order.</li><li>Reproduced every finding twice, in pandas and in SQL (CTEs and window functions), so the numbers can be trusted.</li><li>Built the dashboard in Power BI with DAX measures for sales, profit, margin, orders and return rate, plus slicers for category and region.</li><li>Built a web version with Plotly that recalculates every chart in the browser when you filter by year, region, category or segment.</li></ol>
+        <figure class="cs-fig"><img src="../assets/case/sales-performance-dashboard/powerbi_powerbi_screenshot.png" alt="The Power BI dashboard" width="754" height="421" loading="lazy"><figcaption>The Power BI dashboard</figcaption></figure>
+        <h2>What I found</h2>
+        <ul><li>The business grew more profitable as it grew: sales up 51% and profit up 89% from 2015 to 2018.</li><li>Heavy discounting destroys profit. Orders with no discount run at a 29.5% margin, 21–40% discounts at −15.3%, and anything over 40% at −77.4%.</li><li>Tables, Bookcases and Supplies lose money, and losses are concentrated in Texas, Ohio, Pennsylvania and Illinois.</li><li>The West makes the most profit but returns 15.3% of its order lines, about three times the other regions. Central stalled in 2018 while every other region grew 18–33%.</li></ul>
+        <figure class="cs-fig"><img src="../assets/case/sales-performance-dashboard/docs_screenshot.png" alt="The interactive web version" width="1300" height="1460" loading="lazy"><figcaption>The interactive web version</figcaption></figure>
+        <h2>Honest limits</h2>
+        <p>This is a public sample dataset, so the findings show the method rather than a real company&#x27;s results. Return rates are counted per order line, not per order value.</p>
+        <h2>Recommendations</h2>
+        <p>Cap discounts at 20% unless a promotion is approved, review pricing and supplier costs for Tables, and find out why West customers return so much more.</p>
+        <div class="cta-row"><a class="btn btn--grad" href="https://maltigold.github.io/sales-performance-dashboard/" target="_blank" rel="noopener">Open the live dashboard <span aria-hidden="true">↗</span></a><a class="btn btn--glass" href="https://github.com/Maltigold/sales-performance-dashboard" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap cs-pager" aria-label="More case studies">
+    <a href="document-qa-chatbot.html"><small>← Previous case study</small><span>Document Q&amp;A chatbot</span></a>
+    <a href="sales-demand-forecasting.html" class="next"><small>Next case study →</small><span>Sales demand forecasting</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Temitope Abisola. Built with care in the UK.</p>
+    <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+{
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; nav.classList.toggle('is-scrolled', h.scrollTop > 20); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const toggle = document.querySelector('.nav__toggle');
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); nav.classList.toggle('is-open', open); });
+}
+</script>
+</body>
+</html>

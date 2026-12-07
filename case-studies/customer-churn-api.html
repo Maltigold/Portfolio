@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Customer churn prediction API | Case study | Temitope Abisola</title>
+  <meta name="description" content="Which telecom customers are about to leave, why, and who should get a retention offer? A model that answers all three, served as a tested API.">
+  <meta property="og:title" content="Customer churn prediction API | Case study | Temitope Abisola">
+  <meta property="og:description" content="Which telecom customers are about to leave, why, and who should get a retention offer? A model that answers all three, served as a tested API.">
+  <meta property="og:image" content="https://maltigold.github.io/Portfolio/assets/imgs/temitope-portrait.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F6FFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__logo" href="../index.html" aria-label="Temitope Abisola, home">TA</a>
+  <nav aria-label="Main">
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="../assets/Temitope-Abisola-CV.pdf" download>Download CV</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<main id="main">
+  <section class="page-hero cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <p class="cs-kicker">Case study · Machine learning · MLOps</p>
+      <h1>Customer churn prediction API</h1>
+      <p class="lede">Which telecom customers are about to leave, why, and who should get a retention offer? A model that answers all three, served as a tested API.</p>
+      <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/customer-churn-prediction-api" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      <ul class="cs-stats"><li><strong>0.844</strong><span>ROC-AUC on held-out customers</span></li><li><strong>76%</strong><span>of leavers caught</span></li><li><strong>£15.9k</strong><span>saved, against a £14.4k loss from offering everyone</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section cs-body">
+    <div class="wrap cs-layout">
+      <aside class="cs-side">
+        <h2>Tools</h2>
+        <ul class="tags tags--sm"><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>FastAPI</li><li>MLflow</li><li>Docker</li><li>GitHub Actions</li></ul>
+      </aside>
+      <div class="longread">
+        <h2>The question</h2>
+        <p>About 1 in 4 customers in this telecom dataset leave. A retention offer, such as a discount, can keep some of them, but giving it to everyone is expensive. The real question isn&#x27;t &quot;who might churn?&quot; but &quot;who should get the offer?&quot;</p>
+        <h2>The data</h2>
+        <p>The IBM Telco Customer Churn dataset: 7,043 customers and 21 columns covering contract, services, charges and tenure. Two issues needed fixing. TotalCharges was stored as text with 11 blanks, and all 11 were brand-new customers who hadn&#x27;t been billed yet, so I set them to 0 rather than dropping or averaging them. SeniorCitizen used 0/1 while every other yes/no column used &quot;Yes&quot;/&quot;No&quot;, so I made it consistent.</p>
+        <h2>What I did</h2>
+        <ol class="cs-steps"><li>Compared logistic regression, random forest and XGBoost with 5-fold cross-validation.</li><li>Turned the business assumptions into money: an offer costs £50, a lost customer costs about £500, and an offer keeps 30% of customers who would otherwise leave.</li><li>Chose the decision threshold (0.53) that maximises that saving, using out-of-fold predictions so the test set was never used for tuning.</li><li>Explained every prediction with SHAP, so each customer comes with their top reasons.</li><li>Served the model with FastAPI, tracked experiments in MLflow, packaged it in Docker and tested it in GitHub Actions on every push.</li></ol>
+        <figure class="cs-fig"><img src="../assets/case/customer-churn-api/reports_figures_shap_summary.png" alt="What drives each prediction: SHAP values for the top features" width="1168" height="930" loading="lazy"><figcaption>What drives each prediction: SHAP values for the top features</figcaption></figure>
+        <h2>What I found</h2>
+        <ul><li>Month-to-month contracts are the strongest warning sign; two-year contracts strongly protect against churn.</li><li>New customers are much more likely to leave, as are those with higher monthly charges, fibre internet, or no online security or tech support.</li><li>Targeting the model&#x27;s flagged customers saves £15.9k on 1,409 test customers, where offering everyone the discount would lose £14.4k.</li></ul>
+        <figure class="cs-fig"><img src="../assets/case/customer-churn-api/reports_figures_model_comparison.png" alt="Model comparison from cross-validation" width="1050" height="600" loading="lazy"><figcaption>Model comparison from cross-validation</figcaption></figure>
+        <h2>Honest limits</h2>
+        <p>Logistic regression scored almost exactly the same as XGBoost (ROC-AUC 0.8460 against 0.8463). I kept XGBoost because it edged ahead on both metrics and SHAP explains it exactly, but in production I would seriously consider the simpler model.</p>
+        <h2>Recommendations</h2>
+        <p>Move month-to-month customers onto annual contracts with an incentive, focus onboarding on the first months, and bundle online security and tech support for fibre customers.</p>
+        <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/customer-churn-prediction-api" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap cs-pager" aria-label="More case studies">
+    <a href="parallel-computing-hpc.html"><small>← Previous case study</small><span>Parallel computing and scaling (HPC)</span></a>
+    <a href="document-qa-chatbot.html" class="next"><small>Next case study →</small><span>Document Q&amp;A chatbot</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Temitope Abisola. Built with care in the UK.</p>
+    <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+{
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; nav.classList.toggle('is-scrolled', h.scrollTop > 20); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const toggle = document.querySelector('.nav__toggle');
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); nav.classList.toggle('is-open', open); });
+}
+</script>
+</body>
+</html>

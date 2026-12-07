@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Document Q&amp;A chatbot | Case study | Temitope Abisola</title>
+  <meta name="description" content="Can a chatbot answer questions from documents without making things up? This one quotes its sources and says when it doesn&#x27;t know.">
+  <meta property="og:title" content="Document Q&amp;A chatbot | Case study | Temitope Abisola">
+  <meta property="og:description" content="Can a chatbot answer questions from documents without making things up? This one quotes its sources and says when it doesn&#x27;t know.">
+  <meta property="og:image" content="https://maltigold.github.io/Portfolio/assets/imgs/temitope-portrait.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F6FFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__logo" href="../index.html" aria-label="Temitope Abisola, home">TA</a>
+  <nav aria-label="Main">
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="../assets/Temitope-Abisola-CV.pdf" download>Download CV</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<main id="main">
+  <section class="page-hero cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <p class="cs-kicker">Case study · Machine learning · Retrieval (RAG)</p>
+      <h1>Document Q&amp;A chatbot</h1>
+      <p class="lede">Can a chatbot answer questions from documents without making things up? This one quotes its sources and says when it doesn&#x27;t know.</p>
+      <div class="cta-row"><a class="btn btn--grad" href="https://maltigold.github.io/document-qa-chatbot/" target="_blank" rel="noopener">Try the chatbot <span aria-hidden="true">↗</span></a><a class="btn btn--glass" href="https://github.com/Maltigold/document-qa-chatbot" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      <ul class="cs-stats"><li><strong>90%</strong><span>of held-out questions answered correctly</span></li><li><strong>100%</strong><span>had the answer in the top 3 passages</span></li><li><strong>4 of 5</strong><span>off-topic questions correctly declined</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section cs-body">
+    <div class="wrap cs-layout">
+      <aside class="cs-side">
+        <h2>Tools</h2>
+        <ul class="tags tags--sm"><li>Python</li><li>scikit-learn</li><li>BM25</li><li>FastAPI</li><li>JavaScript</li><li>pdf.js</li><li>Docker</li><li>pytest</li></ul>
+      </aside>
+      <div class="longread">
+        <h2>The question</h2>
+        <p>Most &quot;chat with your documents&quot; tools pass everything to a language model and trust what comes back. For business documents such as policies, reports and contracts, two things matter more than fluent wording: every answer must be traceable to a source, and the bot must admit when it doesn&#x27;t know.</p>
+        <h2>The data</h2>
+        <p>Eight documents: my project write-ups, experience and skills, split into 67 passages along their headings. I also wrote two question sets with the fact each answer must contain: 44 development questions used while building, and 25 test questions written before the final tuning and never used to choose any setting.</p>
+        <h2>What I did</h2>
+        <ol class="cs-steps"><li>Split each document into passages of about 120 words along its headings, keeping whole sentences and bullet points together.</li><li>Compared four ways of finding the right passage: BM25 keyword ranking, TF-IDF, LSA (dense vectors) and a hybrid of BM25 and LSA.</li><li>Added a &quot;decline&quot; rule: if the top passages don&#x27;t cover enough of the question, the bot says it couldn&#x27;t find the answer. I chose the threshold on the development set only.</li><li>Answered by quoting the best-matching sentences, so every word of an answer comes from a document, and cited the passages used.</li><li>Shipped it as a Python package, a FastAPI service and an in-browser demo, with a test that checks the browser and Python versions give identical answers.</li></ol>
+        <figure class="cs-fig"><img src="../assets/case/document-qa-chatbot/reports_figures_retrieval_comparison.png" alt="How often each method found the passage containing the answer" width="1200" height="600" loading="lazy"><figcaption>How often each method found the passage containing the answer</figcaption></figure>
+        <h2>What I found</h2>
+        <ul><li>Classic keyword search (BM25) put the right passage first most often, but the hybrid gave more correct answers because its top passages were more varied.</li><li>Finding the right passage wasn&#x27;t the hard part: it was in the top 3 for every test question. Choosing the right sentence from it was.</li><li>The hardest off-topic question to decline was &quot;Which football team does he support?&quot;, because &quot;team&quot; and &quot;support&quot; appear in the documents with a different meaning.</li></ul>
+        <figure class="cs-fig"><img src="../assets/case/document-qa-chatbot/reports_figures_refusal_threshold.png" alt="Choosing when the bot should say &quot;I couldn&#x27;t find that&quot;" width="1050" height="600" loading="lazy"><figcaption>Choosing when the bot should say &quot;I couldn&#x27;t find that&quot;</figcaption></figure>
+        <h2>Honest limits</h2>
+        <p>I wrote both the documents and the questions, and the test set has only 25 questions, so these are rough figures rather than a benchmark. Modern embedding models would probably handle paraphrased questions better than LSA.</p>
+        <h2>Recommendations</h2>
+        <p>The bot can also pass the retrieved passages to a language model to write a fuller answer while keeping the citations. That&#x27;s the natural next step for longer, messier documents.</p>
+        <div class="cta-row"><a class="btn btn--grad" href="https://maltigold.github.io/document-qa-chatbot/" target="_blank" rel="noopener">Try the chatbot <span aria-hidden="true">↗</span></a><a class="btn btn--glass" href="https://github.com/Maltigold/document-qa-chatbot" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap cs-pager" aria-label="More case studies">
+    <a href="customer-churn-api.html"><small>← Previous case study</small><span>Customer churn prediction API</span></a>
+    <a href="sales-performance-dashboard.html" class="next"><small>Next case study →</small><span>Sales performance dashboard</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Temitope Abisola. Built with care in the UK.</p>
+    <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+{
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; nav.classList.toggle('is-scrolled', h.scrollTop > 20); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const toggle = document.querySelector('.nav__toggle');
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); nav.classList.toggle('is-open', open); });
+}
+</script>
+</body>
+</html>

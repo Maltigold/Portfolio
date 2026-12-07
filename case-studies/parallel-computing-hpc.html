@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Parallel computing and scaling (HPC) | Case study | Temitope Abisola</title>
+  <meta name="description" content="How much faster does a calculation get when you add processors, and where does the speed-up really come from?">
+  <meta property="og:title" content="Parallel computing and scaling (HPC) | Case study | Temitope Abisola">
+  <meta property="og:description" content="How much faster does a calculation get when you add processors, and where does the speed-up really come from?">
+  <meta property="og:image" content="https://maltigold.github.io/Portfolio/assets/imgs/temitope-portrait.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F6FFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__logo" href="../index.html" aria-label="Temitope Abisola, home">TA</a>
+  <nav aria-label="Main">
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="../assets/Temitope-Abisola-CV.pdf" download>Download CV</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<main id="main">
+  <section class="page-hero cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <p class="cs-kicker">Case study · High-performance computing</p>
+      <h1>Parallel computing and scaling (HPC)</h1>
+      <p class="lede">How much faster does a calculation get when you add processors, and where does the speed-up really come from?</p>
+      <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/parallel-integration-hpc" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      <ul class="cs-stats"><li><strong>101×</strong><span>faster from compiling the loop</span></li><li><strong>5.2×</strong><span>more with MPI on 4 processes</span></li><li><strong>10⁻¹³</strong><span>accuracy against the exact answer</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section cs-body">
+    <div class="wrap cs-layout">
+      <aside class="cs-side">
+        <h2>Tools</h2>
+        <ul class="tags tags--sm"><li>Python</li><li>Numba</li><li>MPI (mpi4py)</li><li>NumPy</li><li>Slurm</li><li>Matplotlib</li></ul>
+      </aside>
+      <div class="longread">
+        <h2>The question</h2>
+        <p>On my MSc (High-Performance Computing and Big Data module), the task was to approximate an integral with the trapezoidal rule over 4,096,000 rectangles and run it on ARCHER2, the UK&#x27;s national supercomputer. I no longer have my original results, so I rebuilt the experiment from scratch in Python on my own laptop, so that every number here is mine and anyone can re-run it.</p>
+        <h2>The data</h2>
+        <p>The integral of 4 / (1 + x²) from 0 to 1. Its exact answer is π, so every run checks its own accuracy. Timings come from a 12th Gen Intel Core i5-12450H laptop with 4 cores available, and each time is the median of 5 runs.</p>
+        <h2>What I did</h2>
+        <ol class="cs-steps"><li>Wrote the same calculation four ways: a plain Python loop, vectorised NumPy, a Numba-compiled loop and MPI across processes.</li><li>Measured strong scaling (the same problem on more processes) at the coursework size and at a problem 100 times larger.</li><li>Measured weak scaling (more work and more processes together), where the ideal result is a flat line.</li><li>Compared MPI processes with Numba threads, and wrote a Slurm script for running the same code on ARCHER2.</li></ol>
+        <figure class="cs-fig"><img src="../assets/case/parallel-computing-hpc/reports_figures_implementations.png" alt="Same calculation, four implementations" width="1050" height="510" loading="lazy"><figcaption>Same calculation, four implementations</figcaption></figure>
+        <h2>What I found</h2>
+        <ul><li>Choosing the right tool beats adding cores: compiling the loop with Numba gave a 101× speed-up on a single core, while four cores gave about 5×.</li><li>Problem size decides whether parallelism pays off. At the coursework size each run took milliseconds and overhead dominated; at 409.6 million trapezoids, 4 processes were 5.2× faster than 1.</li><li>Weak scaling stayed flat: four times the work on four processes took no longer than the original job.</li><li>Threads and MPI reached almost the same speed on one machine, but MPI is what lets the same code spread across the hundreds of cores on ARCHER2.</li></ul>
+        <figure class="cs-fig"><img src="../assets/case/parallel-computing-hpc/reports_figures_strong_scaling.png" alt="Strong scaling: speed-up and efficiency" width="1500" height="600" loading="lazy"><figcaption>Strong scaling: speed-up and efficiency</figcaption></figure>
+        <h2>Honest limits</h2>
+        <p>The speed-up came out &quot;super-linear&quot; (better than perfect), which looked too good to be true. I re-ran it with more repeats, got the same pattern, and traced it to the laptop&#x27;s hybrid processor (fast and slow cores) and virtualised environment rather than reporting it as a win. On a dedicated HPC node I&#x27;d expect efficiency at or just below 100%.</p>
+        <h2>Recommendations</h2>
+        <p>Optimise single-core code first, test at a realistic problem size, and question any result that looks too good.</p>
+        <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/parallel-integration-hpc" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap cs-pager" aria-label="More case studies">
+    <a href="hr-attrition-analytics.html"><small>← Previous case study</small><span>HR attrition analytics</span></a>
+    <a href="customer-churn-api.html" class="next"><small>Next case study →</small><span>Customer churn prediction API</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Temitope Abisola. Built with care in the UK.</p>
+    <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+{
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; nav.classList.toggle('is-scrolled', h.scrollTop > 20); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const toggle = document.querySelector('.nav__toggle');
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); nav.classList.toggle('is-open', open); });
+}
+</script>
+</body>
+</html>

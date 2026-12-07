@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>HR attrition analytics | Case study | Temitope Abisola</title>
+  <meta name="description" content="Why do employees leave, and who is most likely to leave next? HR dashboards plus a fair, explainable risk model.">
+  <meta property="og:title" content="HR attrition analytics | Case study | Temitope Abisola">
+  <meta property="og:description" content="Why do employees leave, and who is most likely to leave next? HR dashboards plus a fair, explainable risk model.">
+  <meta property="og:image" content="https://maltigold.github.io/Portfolio/assets/imgs/temitope-portrait.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F6FFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__logo" href="../index.html" aria-label="Temitope Abisola, home">TA</a>
+  <nav aria-label="Main">
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="../assets/Temitope-Abisola-CV.pdf" download>Download CV</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<main id="main">
+  <section class="page-hero cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <p class="cs-kicker">Case study · Dashboards · Machine learning</p>
+      <h1>HR attrition analytics</h1>
+      <p class="lede">Why do employees leave, and who is most likely to leave next? HR dashboards plus a fair, explainable risk model.</p>
+      <div class="cta-row"><a class="btn btn--grad" href="https://maltigold.github.io/hr-attrition-analytics/" target="_blank" rel="noopener">Open the live dashboard <span aria-hidden="true">↗</span></a><a class="btn btn--glass" href="https://github.com/Maltigold/hr-attrition-analytics" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      <ul class="cs-stats"><li><strong>4.5×</strong><span>higher odds of leaving with overtime</span></li><li><strong>41%</strong><span>of leavers in the model&#x27;s top 10%</span></li><li><strong>0.82</strong><span>cross-validated ROC-AUC</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section cs-body">
+    <div class="wrap cs-layout">
+      <aside class="cs-side">
+        <h2>Tools</h2>
+        <ul class="tags tags--sm"><li>Power BI</li><li>DAX</li><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Plotly</li></ul>
+      </aside>
+      <div class="longread">
+        <h2>The question</h2>
+        <p>Losing staff is expensive. HR wants to know what drives people to leave and where to act first, without building something that unfairly flags people for who they are.</p>
+        <h2>The data</h2>
+        <p>The IBM HR Analytics Employee Attrition dataset: 1,470 fictional employees with 35 columns covering role, pay, tenure, travel, overtime and satisfaction surveys. 237 of them (16.1%) left. I removed three columns that were the same for everyone, and left three unexplained pay-rate columns out of the model because they don&#x27;t relate to actual income.</p>
+        <h2>What I did</h2>
+        <ol class="cs-steps"><li>Explored attrition by role, pay, tenure, overtime and travel to find where the problem is concentrated.</li><li>Excluded age, gender and marital status from the model, because they are protected characteristics under the UK Equality Act 2010. The model can&#x27;t flag someone for being young or single.</li><li>Compared logistic regression with gradient boosting, and scored every employee with a model that never saw them during training.</li><li>Removed years at the company from the model after finding it was so closely tied to two other tenure columns that its effect flipped sign.</li><li>Built the dashboards in Power BI and on the web, where filters recalculate every chart and count staff currently at high risk.</li></ol>
+        <figure class="cs-fig"><img src="../assets/case/hr-attrition-analytics/reports_figures_drivers.png" alt="What raises and lowers the odds of leaving" width="1200" height="825" loading="lazy"><figcaption>What raises and lowers the odds of leaving</figcaption></figure>
+        <h2>What I found</h2>
+        <ul><li>Overtime is the biggest driver: 30.5% of staff working overtime left, against 10.4% of those who don&#x27;t.</li><li>The first year is the danger zone: 34.9% of people with a year or less at the company left, against 8.1% after 10 years.</li><li>Sales Representatives (39.8%), Laboratory Technicians (23.9%) and HR (23.1%) leave far more often than the 16.1% average, and pay matters: under $3k a month, 28.6% left.</li><li>The simpler logistic regression beat gradient boosting and is easier to explain to HR. Its top 10% riskiest employees contain 41% of everyone who actually left.</li></ul>
+        <figure class="cs-fig"><img src="../assets/case/hr-attrition-analytics/powerbi_powerbi_screenshot.png" alt="The Power BI dashboard" width="754" height="421" loading="lazy"><figcaption>The Power BI dashboard</figcaption></figure>
+        <h2>Honest limits</h2>
+        <p>The data is fictional, created by IBM data scientists for teaching, so the patterns are illustrative rather than a real company&#x27;s results.</p>
+        <h2>Recommendations</h2>
+        <p>Review overtime in Sales and the labs first, strengthen onboarding and check-ins in the first 12 months, benchmark pay for Sales Representatives and Lab Technicians, and extend stock options to junior staff.</p>
+        <div class="cta-row"><a class="btn btn--grad" href="https://maltigold.github.io/hr-attrition-analytics/" target="_blank" rel="noopener">Open the live dashboard <span aria-hidden="true">↗</span></a><a class="btn btn--glass" href="https://github.com/Maltigold/hr-attrition-analytics" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap cs-pager" aria-label="More case studies">
+    <a href="sales-demand-forecasting.html"><small>← Previous case study</small><span>Sales demand forecasting</span></a>
+    <a href="parallel-computing-hpc.html" class="next"><small>Next case study →</small><span>Parallel computing and scaling (HPC)</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Temitope Abisola. Built with care in the UK.</p>
+    <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+{
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; nav.classList.toggle('is-scrolled', h.scrollTop > 20); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const toggle = document.querySelector('.nav__toggle');
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); nav.classList.toggle('is-open', open); });
+}
+</script>
+</body>
+</html>
