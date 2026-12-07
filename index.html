@@ -321,8 +321,11 @@
           <div class="project__body">
             <ul class="tags tags--sm"><li>Python</li><li>pandas</li><li>statsmodels</li></ul>
             <h3>AutoTrader car sales analysis</h3>
-            <p>What drives a used car's asking price? Cleaned a large adverts dataset (group-wise imputation, IQR outlier removal) and fitted regression models on mileage, age and make.</p>
-            <a class="project__link" href="https://github.com/Maltigold/AutoTrader-Car-Sales-Adverts-Analysis-" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            <p>What drives a used car's asking price? Cleaned 402,005 AutoTrader adverts (group-wise imputation, IQR outlier removal, decoding number plates to recover missing years) and fitted a regression on mileage and age: each extra 1,000 miles takes about £124 off the price.</p>
+            <div class="project__links">
+              <a class="project__link project__link--case" href="case-studies/autotrader-car-prices.html">Read the case study <span aria-hidden="true">→</span></a>
+              <a class="project__link" href="https://github.com/Maltigold/AutoTrader-Car-Sales-Adverts-Analysis-" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </article>
 
@@ -337,10 +340,13 @@
             </svg>
           </div>
           <div class="project__body">
-            <ul class="tags tags--sm"><li>Hypothesis testing</li><li>ONS data</li></ul>
+            <ul class="tags tags--sm"><li>PySpark</li><li>Hypothesis testing</li><li>ONS data</li></ul>
             <h3>Big data hypothesis testing</h3>
-            <p>Do people ride hired bikes longer in autumn than spring? Did more people die of asthma in autumn? Two statistical studies on London bike-hire and ONS data.</p>
-            <a class="project__link" href="https://github.com/Maltigold/Big-Data-Hypothesis" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            <p>Do people ride hired bikes longer in autumn than spring? Did more people die of asthma in autumn? Two seasonal claims tested with Apache Spark on Transport for London and ONS data. Neither held up.</p>
+            <div class="project__links">
+              <a class="project__link project__link--case" href="case-studies/big-data-hypothesis-testing.html">Read the case study <span aria-hidden="true">→</span></a>
+              <a class="project__link" href="https://github.com/Maltigold/Big-Data-Hypothesis" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </article>
 
@@ -348,15 +354,18 @@
           <div class="project__visual">
             <svg viewBox="0 0 320 180" role="img" aria-label="SHAP-style chart of how house features push a price prediction up or down">
               <g class="axis"><line x1="160" y1="12" x2="160" y2="166"/></g>
-              <g class="ax"><text x="14" y="32">Overall quality</text><text x="14" y="62">House age</text><text x="14" y="92">Lot frontage</text><text x="14" y="122">Living area</text><text x="14" y="152">Garage cars</text></g>
-              <g class="bars"><rect x="160" y="20" width="140" height="16" rx="4"/><rect class="neg" x="104" y="50" width="56" height="16" rx="4"/><rect class="neg" x="118" y="80" width="42" height="16" rx="4"/><rect x="160" y="110" width="62" height="16" rx="4"/><rect x="160" y="140" width="34" height="16" rx="4"/></g>
+              <g class="ax"><text x="14" y="32">Overall quality</text><text x="14" y="62">Living area</text><text x="14" y="92">Basement area</text><text x="14" y="122">Garage area</text><text x="14" y="152">Garage cars</text></g>
+              <g class="bars"><rect x="160" y="20" width="140" height="16" rx="4"/><rect x="160" y="50" width="88" height="16" rx="4"/><rect x="160" y="80" width="62" height="16" rx="4"/><rect class="neg" x="128" y="110" width="32" height="16" rx="4"/><rect x="160" y="140" width="6" height="16" rx="3"/></g>
             </svg>
           </div>
           <div class="project__body">
             <ul class="tags tags--sm"><li>XGBoost</li><li>SHAP</li><li>LIME</li></ul>
             <h3>Proxy models for explainable ML</h3>
-            <p>Can a simple model explain a complex one? Trained proxy models on XGBoost predictions for Ames Housing; the best decision-tree proxy explained 88% of the black-box variance.</p>
-            <a class="project__link" href="https://github.com/Maltigold/Proxy-Machine-Learning-Models-For-Explainability" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            <p>Can a simple model explain a complex one? Trained proxy models on an XGBoost house-price model's predictions (Ames Housing); the decision-tree proxy reproduced its predictions with an R² of 0.91, and SHAP and LIME showed the same drivers.</p>
+            <div class="project__links">
+              <a class="project__link project__link--case" href="case-studies/proxy-models-explainability.html">Read the case study <span aria-hidden="true">→</span></a>
+              <a class="project__link" href="https://github.com/Maltigold/Proxy-Machine-Learning-Models-For-Explainability" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </article>
 
@@ -365,15 +374,18 @@
             <svg viewBox="0 0 320 180" role="img" aria-label="Diagram of a selected product linked to three recommended products">
               <g class="links"><line x1="90" y1="90" x2="230" y2="36"/><line x1="90" y1="90" x2="240" y2="94"/><line x1="90" y1="90" x2="226" y2="146"/></g>
               <g class="nodes"><circle class="sel" cx="90" cy="90" r="30"/><circle cx="230" cy="36" r="20"/><circle cx="240" cy="94" r="22"/><circle cx="226" cy="146" r="18"/><circle class="faint" cx="300" cy="16" r="8"/><circle class="faint" cx="168" cy="160" r="9"/><circle class="faint" cx="170" cy="22" r="8"/></g>
-              <text class="node-label" x="90" y="94" text-anchor="middle">Yam</text>
-              <text class="ax" x="256" y="40">Plantain</text><text class="ax" x="268" y="98">Rice</text><text class="ax" x="250" y="150">Beans</text>
+              <text class="node-label" x="90" y="94" text-anchor="middle">Rice</text>
+              <text class="ax" x="256" y="40">Spaghetti</text><text class="ax" x="268" y="98">Indomie</text><text class="ax" x="250" y="150">Semovita</text>
             </svg>
           </div>
           <div class="project__body">
-            <ul class="tags tags--sm"><li>Streamlit</li><li>scikit-learn</li></ul>
+            <ul class="tags tags--sm"><li>Streamlit</li><li>Python</li><li>pandas</li></ul>
             <h3>African food recommendation app</h3>
-            <p>Pick a product you like and get similar African food items, with prices and photos. A working Streamlit app backed by a saved scikit-learn recommender.</p>
-            <a class="project__link" href="https://github.com/Maltigold/Product-Recommendation-APP" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            <p>Pick an African food product you like and get up to three related products, with photos, prices and descriptions. A working Streamlit prototype that recommends from the same product category.</p>
+            <div class="project__links">
+              <a class="project__link project__link--case" href="case-studies/african-food-recommendation-app.html">Read the case study <span aria-hidden="true">→</span></a>
+              <a class="project__link" href="https://github.com/Maltigold/Product-Recommendation-APP" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </article>
 

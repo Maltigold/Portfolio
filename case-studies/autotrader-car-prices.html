@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>AutoTrader car sales analysis | Case study | Temitope Abisola</title>
+  <meta name="description" content="What drives a used car&#x27;s asking price? Cleaning 402,005 AutoTrader adverts and measuring how much mileage and age really matter.">
+  <meta property="og:title" content="AutoTrader car sales analysis | Case study | Temitope Abisola">
+  <meta property="og:description" content="What drives a used car&#x27;s asking price? Cleaning 402,005 AutoTrader adverts and measuring how much mileage and age really matter.">
+  <meta property="og:image" content="https://maltigold.github.io/Portfolio/assets/imgs/temitope-portrait.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F6FFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__logo" href="../index.html" aria-label="Temitope Abisola, home">TA</a>
+  <nav aria-label="Main">
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="../assets/Temitope-Abisola-CV.pdf" download>Download CV</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<main id="main">
+  <section class="page-hero cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <p class="cs-kicker">Case study · Data analysis · Regression</p>
+      <h1>AutoTrader car sales analysis</h1>
+      <p class="lede">What drives a used car&#x27;s asking price? Cleaning 402,005 AutoTrader adverts and measuring how much mileage and age really matter.</p>
+      <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/AutoTrader-Car-Sales-Adverts-Analysis-" target="_blank" rel="noopener">View the notebook <span aria-hidden="true">↗</span></a></div>
+      <ul class="cs-stats"><li><strong>402,005</strong><span>adverts cleaned</span></li><li><strong>£124</strong><span>lower asking price per 1,000 extra miles</span></li><li><strong>28%</strong><span>of price differences explained by mileage and age alone</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section cs-body">
+    <div class="wrap cs-layout">
+      <aside class="cs-side">
+        <h2>Tools</h2>
+        <ul class="tags tags--sm"><li>Python</li><li>pandas</li><li>NumPy</li><li>statsmodels</li><li>Matplotlib</li><li>seaborn</li></ul>
+      </aside>
+      <div class="longread">
+        <h2>The question</h2>
+        <p>Buyers and sellers both want to know what a used car is worth. Before building any pricing model, I wanted to know how much of a car&#x27;s asking price comes down to two things everyone checks first: its mileage and its age.</p>
+        <h2>The data</h2>
+        <p>402,005 AutoTrader adverts with 12 columns, including mileage, registration plate code, colour, make, model, condition (new or used), year of registration, price, body type and fuel type. The data was messy: over 33,000 adverts had no year of registration, almost 32,000 had no plate code, about 5,400 had no colour, and some values were clearly wrong, such as a registration year of 999 and a mileage of 999,999.</p>
+        <h2>What I did</h2>
+        <ol class="cs-steps"><li>Filled missing mileage with the average for the same make and model, rather than one overall average.</li><li>Removed extreme prices and mileages with the interquartile range (IQR) rule.</li><li>Recovered missing registration years by decoding UK number plates: I loaded the number-plate age identifier tables and mapped codes such as &quot;61&quot; to 2011.</li><li>Filled missing colour and body type with the most common value, dropped adverts with no fuel type, and ended with 344,407 clean adverts.</li><li>Created an &quot;age of car&quot; feature, measured correlations with price, and fitted a linear regression of price on mileage and age.</li></ol>
+        <figure class="cs-fig"><img src="../assets/case/autotrader-car-prices/autotrader_corr.png" alt="Correlation of mileage and age with asking price" width="1350" height="540" loading="lazy"><figcaption>Correlation of mileage and age with asking price</figcaption></figure>
+        <h2>What I found</h2>
+        <ul><li>Mileage has the strongest link with price (correlation −0.52), followed by age (−0.29).</li><li>Holding age constant, each extra 1,000 miles lowers the asking price by about £124. Holding mileage constant, each extra year lowers it by about £115.</li><li>Together, mileage and age explain 28% of the differences in asking price. The other 72% comes from things like make, model, body type and fuel type.</li></ul>
+        <figure class="cs-fig"><img src="../assets/case/autotrader-car-prices/autotrader_price_year.png" alt="Asking price against year of registration, with the fitted trend (sample of 1,000 adverts)" width="531" height="376" loading="lazy"><figcaption>Asking price against year of registration, with the fitted trend (sample of 1,000 adverts)</figcaption></figure>
+        <h2>Honest limits</h2>
+        <p>Two variables can only explain so much: an R² of 0.28 means this is a first step, not a pricing tool. Most adverts with no plate and no registration year were new cars, and they were given 2017, the most common year for used cars; the advert year would have been a better choice for new cars.</p>
+        <h2>Next steps</h2>
+        <p>Add make, model, body type and fuel type to the model, model the logarithm of price so a mile matters more on a cheap car than an expensive one, and treat new and used cars separately.</p>
+        <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/AutoTrader-Car-Sales-Adverts-Analysis-" target="_blank" rel="noopener">View the notebook <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap cs-pager" aria-label="More case studies">
+    <a href="parallel-computing-hpc.html"><small>← Previous case study</small><span>Parallel computing and scaling (HPC)</span></a>
+    <a href="big-data-hypothesis-testing.html" class="next"><small>Next case study →</small><span>Big data hypothesis testing</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Temitope Abisola. Built with care in the UK.</p>
+    <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+{
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; nav.classList.toggle('is-scrolled', h.scrollTop > 20); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const toggle = document.querySelector('.nav__toggle');
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); nav.classList.toggle('is-open', open); });
+}
+</script>
+</body>
+</html>

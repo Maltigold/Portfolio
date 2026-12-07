@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Big data hypothesis testing | Case study | Temitope Abisola</title>
+  <meta name="description" content="Do Londoners ride hired bikes for longer in autumn than in spring? Did more people die of asthma in autumn? Two common claims, tested on public data with Apache Spark.">
+  <meta property="og:title" content="Big data hypothesis testing | Case study | Temitope Abisola">
+  <meta property="og:description" content="Do Londoners ride hired bikes for longer in autumn than in spring? Did more people die of asthma in autumn? Two common claims, tested on public data with Apache Spark.">
+  <meta property="og:image" content="https://maltigold.github.io/Portfolio/assets/imgs/temitope-portrait.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F6FFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__logo" href="../index.html" aria-label="Temitope Abisola, home">TA</a>
+  <nav aria-label="Main">
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="../assets/Temitope-Abisola-CV.pdf" download>Download CV</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<main id="main">
+  <section class="page-hero cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <p class="cs-kicker">Case study · Big data · Apache Spark</p>
+      <h1>Big data hypothesis testing</h1>
+      <p class="lede">Do Londoners ride hired bikes for longer in autumn than in spring? Did more people die of asthma in autumn? Two common claims, tested on public data with Apache Spark.</p>
+      <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/Big-Data-Hypothesis" target="_blank" rel="noopener">View the notebooks <span aria-hidden="true">↗</span></a></div>
+      <ul class="cs-stats"><li><strong>8.9M</strong><span>London bike-hire journeys under 30 minutes</span></li><li><strong>25.5 vs 22.5</strong><span>minutes: average ride, spring against autumn</span></li><li><strong>273 vs 271</strong><span>asthma deaths, spring against autumn 2014</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section cs-body">
+    <div class="wrap cs-layout">
+      <aside class="cs-side">
+        <h2>Tools</h2>
+        <ul class="tags tags--sm"><li>PySpark</li><li>Apache Spark</li><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Google Colab</li></ul>
+      </aside>
+      <div class="longread">
+        <h2>The question</h2>
+        <p>Seasonal claims are easy to make and easy to believe. I tested two of them for my MSc big data module: that people ride hired bikes for longer in autumn than in spring, and that more people died from asthma in autumn than in spring in 2014.</p>
+        <h2>The data</h2>
+        <p>Transport for London&#x27;s 2014 cycle hire journey data: every rental with its duration, bike, start and end station, and start and end time, spread across more than a dozen files. And the Office for National Statistics (ONS) table of asthma deaths by month in England and Wales, 2001 to 2014.</p>
+        <h2>What I did</h2>
+        <ol class="cs-steps"><li>Set up Apache Spark in Google Colab and loaded all of the 2014 journey files into one Spark DataFrame.</li><li>Checked the ride durations: 32,353 rides lasted zero seconds, and 0.02% lasted more than three days.</li><li>Ranked stations by total riding time, then compared the average ride duration in spring and in autumn.</li><li>Loaded the ONS asthma table into Spark, cleaned its headers and layout, extracted 2014 by month, and compared spring with autumn.</li></ol>
+        <figure class="cs-fig"><img src="../assets/case/big-data-hypothesis-testing/asthma_2014.png" alt="Asthma deaths by month in 2014, with spring and autumn highlighted (redrawn from the ONS data)" width="1500" height="690" loading="lazy"><figcaption>Asthma deaths by month in 2014, with spring and autumn highlighted (redrawn from the ONS data)</figcaption></figure>
+        <h2>What I found</h2>
+        <ul><li>Bikes: the claim is not supported. The average ride was about 25.5 minutes in spring and 22.5 minutes in autumn, so spring rides were longer.</li><li>Hyde Park Corner, Black Lion Gate and Speakers&#x27; Corner had the most total riding time, all of them around Hyde Park.</li><li>Asthma: the claim is not supported either. January had the most deaths (108) and June the fewest (65); spring and autumn were almost identical, at 273 and 271 deaths.</li></ul>
+        <figure class="cs-fig"><img src="../assets/case/big-data-hypothesis-testing/bike_durations.png" alt="How long rides last: journeys under 30 minutes, in seconds" width="567" height="428" loading="lazy"><figcaption>How long rides last: journeys under 30 minutes, in seconds</figcaption></figure>
+        <h2>Honest limits</h2>
+        <p>Both notebooks compare averages and totals without a formal significance test. Both also filter spring as months 3 to 6, which includes June: in the asthma notebook that gives 338 spring deaths, while March to May gives 273, so the two seasons are almost equal. The bike averages should be re-run with the same fix. An average ride time is also pulled up by a few very long rentals.</p>
+        <h2>Next steps</h2>
+        <p>Re-run both comparisons with March to May only, add a significance test (for example Mann-Whitney for ride times), compare medians as well as averages, and look at all 14 years of asthma data rather than a single year.</p>
+        <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/Big-Data-Hypothesis" target="_blank" rel="noopener">View the notebooks <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap cs-pager" aria-label="More case studies">
+    <a href="autotrader-car-prices.html"><small>← Previous case study</small><span>AutoTrader car sales analysis</span></a>
+    <a href="proxy-models-explainability.html" class="next"><small>Next case study →</small><span>Proxy models for explainable machine learning</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Temitope Abisola. Built with care in the UK.</p>
+    <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+{
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; nav.classList.toggle('is-scrolled', h.scrollTop > 20); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const toggle = document.querySelector('.nav__toggle');
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); nav.classList.toggle('is-open', open); });
+}
+</script>
+</body>
+</html>
