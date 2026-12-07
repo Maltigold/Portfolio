@@ -65,9 +65,9 @@
         <ul><li>For categories with several products the suggestions make sense: choosing rice suggests spaghetti, Indomie and Semovita.</li><li>With only 10 products, four categories hold a single item (beans, yam, chicken and beef), so those products get no suggestions at all.</li><li>The app shows how a recommendation idea can become something a shopper can click through, in one short Python file.</li></ul>
         
         <h2>Honest limits</h2>
-        <p>This is a prototype rather than a machine learning recommender: suggestions are random picks from the same category. The photos load on Windows but not on Linux hosting, because the code looks for lower-case file names. Prices are shown with a £ sign, but the values look like naira.</p>
+        <p>This is a prototype rather than a machine learning recommender: suggestions are random picks from the same category. Two bugs have since been fixed: product photos only loaded on Windows (the code expected lower-case file names), and prices were shown with a £ sign although the values are in naira.</p>
         <h2>Next steps</h2>
-        <p>Recommend by similarity of subcategory and description so every product gets suggestions, tidy the categories (chicken and beef sit in different ones), fix the image names and currency, and deploy it publicly on Streamlit Community Cloud.</p>
+        <p>Recommend by similarity of subcategory and description so every product gets suggestions, tidy the categories (chicken and beef sit in different ones), and deploy it publicly on Streamlit Community Cloud.</p>
         <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/Product-Recommendation-APP" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
