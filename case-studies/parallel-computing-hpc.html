@@ -54,17 +54,17 @@
         <ul class="tags tags--sm"><li>Python</li><li>Numba</li><li>MPI (mpi4py)</li><li>NumPy</li><li>Slurm</li><li>Matplotlib</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>On my MSc (High-Performance Computing and Big Data module), the task was to approximate an integral with the trapezoidal rule over 4,096,000 rectangles and run it on ARCHER2, the UK&#x27;s national supercomputer. I no longer have my original results, so I rebuilt the experiment from scratch in Python on my own laptop, so that every number here is mine and anyone can re-run it.</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>The integral of 4 / (1 + x²) from 0 to 1. Its exact answer is π, so every run checks its own accuracy. Timings come from a 12th Gen Intel Core i5-12450H laptop with 4 cores available, and each time is the median of 5 runs.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Wrote the same calculation four ways: a plain Python loop, vectorised NumPy, a Numba-compiled loop and MPI across processes.</li><li>Measured strong scaling (the same problem on more processes) at the coursework size and at a problem 100 times larger.</li><li>Measured weak scaling (more work and more processes together), where the ideal result is a flat line.</li><li>Compared MPI processes with Numba threads, and wrote a Slurm script for running the same code on ARCHER2.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/parallel-computing-hpc/reports_figures_implementations.png" alt="Same calculation, four implementations" width="1050" height="510" loading="lazy"><figcaption>Same calculation, four implementations</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>Choosing the right tool beats adding cores: compiling the loop with Numba gave a 101× speed-up on a single core, while four cores gave about 5×.</li><li>Problem size decides whether parallelism pays off. At the coursework size each run took milliseconds and overhead dominated; at 409.6 million trapezoids, 4 processes were 5.2× faster than 1.</li><li>Weak scaling stayed flat: four times the work on four processes took no longer than the original job.</li><li>Threads and MPI reached almost the same speed on one machine, but MPI is what lets the same code spread across the hundreds of cores on ARCHER2.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/parallel-computing-hpc/reports_figures_strong_scaling.png" alt="Strong scaling: speed-up and efficiency" width="1500" height="600" loading="lazy"><figcaption>Strong scaling: speed-up and efficiency</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>The speed-up came out &quot;super-linear&quot; (better than perfect), which looked too good to be true. I re-ran it with more repeats, got the same pattern, and traced it to the laptop&#x27;s hybrid processor (fast and slow cores) and virtualised environment rather than reporting it as a win. On a dedicated HPC node I&#x27;d expect efficiency at or just below 100%.</p>
         <h2>Recommendations</h2>
         <p>Optimise single-core code first, test at a realistic problem size, and question any result that looks too good.</p>

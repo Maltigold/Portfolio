@@ -54,19 +54,19 @@
         <ul class="tags tags--sm"><li>Python</li><li>XGBoost</li><li>scikit-learn</li><li>SHAP</li><li>LIME</li><li>pandas</li><li>seaborn</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>Powerful models such as XGBoost are accurate but hard to explain, which matters when a prediction affects someone&#x27;s money or opportunities. A proxy (or surrogate) model is a simple, readable model trained to copy the complex one. The question is how faithfully it can copy it, and whether its explanations agree.</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>The Ames Housing dataset: 2,930 house sales with 82 columns. 27 columns had missing values, which I filled with the column average for numeric features. I then kept the five features most correlated with sale price: overall quality (0.80), above-ground living area (0.71), garage size in cars (0.65), garage area (0.64) and basement area (0.63).</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Split the houses 70/30 and trained an XGBoost &quot;black box&quot; on the training houses.</li><li>Asked the black box to predict prices for the 879 held-back houses.</li><li>Trained two proxies on those predictions rather than on real prices: a linear regression and a decision tree.</li><li>Measured fidelity, meaning how closely each proxy reproduces the black box, on houses the proxies hadn&#x27;t seen.</li><li>Explained all three models with SHAP and LIME and compared which features each one relied on.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/proxy-models-explainability/proxy_fidelity.png" alt="Each proxy&#x27;s predictions against the black box&#x27;s predictions; points on the dashed line match it exactly" width="580" height="428" loading="lazy"><figcaption>Each proxy&#x27;s predictions against the black box&#x27;s predictions; points on the dashed line match it exactly</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>The XGBoost model predicted real sale prices on unseen houses with an R² of 0.85 (average error about $22,400).</li><li>The decision-tree proxy reproduced the black box&#x27;s predictions with an R² of 0.91, and the linear proxy with 0.87, so both captured most of its behaviour.</li><li>The explanations agreed: overall quality drives prices most, followed by living area and basement size. Garage cars added little once garage area was included, because the two are 0.89 correlated.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/proxy-models-explainability/proxy_shap.png" alt="SHAP explanation of the decision-tree proxy" width="766" height="348" loading="lazy"><figcaption>SHAP explanation of the decision-tree proxy</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>Fidelity was measured on 291 houses and the decision tree had no fixed random seed, so the result varies slightly between runs (0.913 and 0.917 in two runs of the same notebook). The tree also had no depth limit, and a very deep tree is no longer easy to read, which works against the point of a proxy.</p>
-        <h2>Next steps</h2>
+        <h2>Future work</h2>
         <p>Fix the random seeds, measure fidelity with cross-validation, and limit the tree&#x27;s depth to find the best trade-off between how faithful and how readable the proxy is.</p>
         <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/Proxy-Machine-Learning-Models-For-Explainability" target="_blank" rel="noopener">View the notebook <span aria-hidden="true">↗</span></a></div>
       </div>

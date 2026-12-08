@@ -54,19 +54,19 @@
         <ul class="tags tags--sm"><li>PySpark</li><li>Apache Spark</li><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Google Colab</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>Seasonal claims are easy to make and easy to believe. I tested two of them for my MSc big data module: that people ride hired bikes for longer in autumn than in spring, and that more people died from asthma in autumn than in spring in 2014.</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>Transport for London&#x27;s 2014 cycle hire journey data: every rental with its duration, bike, start and end station, and start and end time, spread across more than a dozen files. And the Office for National Statistics (ONS) table of asthma deaths by month in England and Wales, 2001 to 2014.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Set up Apache Spark in Google Colab and loaded all of the 2014 journey files into one Spark DataFrame.</li><li>Checked the ride durations: 32,353 rides lasted zero seconds, and 0.02% lasted more than three days.</li><li>Ranked stations by total riding time, then compared the average ride duration in spring and in autumn.</li><li>Loaded the ONS asthma table into Spark, cleaned its headers and layout, extracted 2014 by month, and compared spring with autumn.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/big-data-hypothesis-testing/asthma_2014.png" alt="Asthma deaths by month in 2014, with spring and autumn highlighted (redrawn from the ONS data)" width="1500" height="690" loading="lazy"><figcaption>Asthma deaths by month in 2014, with spring and autumn highlighted (redrawn from the ONS data)</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>Bikes: the claim is not supported. The average ride was about 25.3 minutes in spring and 22.5 minutes in autumn, so spring rides were longer.</li><li>Hyde Park Corner, Black Lion Gate and Speakers&#x27; Corner had the most total riding time, all of them around Hyde Park.</li><li>Asthma: the claim is not supported either. January had the most deaths (108) and June the fewest (65); spring and autumn were almost identical, at 273 and 271 deaths.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/big-data-hypothesis-testing/bike_durations.png" alt="How long rides last: journeys under 30 minutes, in seconds" width="567" height="428" loading="lazy"><figcaption>How long rides last: journeys under 30 minutes, in seconds</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>Both notebooks compare averages and totals without a formal significance test. Both originally filtered spring as months 3 to 6, which included June. I have corrected and re-run them: asthma deaths are now 273 in spring against 271 in autumn (previously reported as 338), and the average spring ride is 25.3 minutes (previously 25.5). Neither conclusion changed. An average ride time is also pulled up by a few very long rentals.</p>
-        <h2>Next steps</h2>
+        <h2>Future work</h2>
         <p>Add a significance test (for example Mann-Whitney for ride times), compare medians as well as averages, and look at all 14 years of asthma data rather than a single year.</p>
         <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/Big-Data-Hypothesis" target="_blank" rel="noopener">View the notebooks <span aria-hidden="true">↗</span></a></div>
       </div>

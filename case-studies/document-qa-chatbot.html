@@ -54,17 +54,17 @@
         <ul class="tags tags--sm"><li>Python</li><li>scikit-learn</li><li>BM25</li><li>FastAPI</li><li>JavaScript</li><li>pdf.js</li><li>Docker</li><li>pytest</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>Most &quot;chat with your documents&quot; tools pass everything to a language model and trust what comes back. For business documents such as policies, reports and contracts, two things matter more than fluent wording: every answer must be traceable to a source, and the bot must admit when it doesn&#x27;t know.</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>Eight documents: my project write-ups, experience and skills, split into 67 passages along their headings. I also wrote two question sets with the fact each answer must contain: 44 development questions used while building, and 25 test questions written before the final tuning and never used to choose any setting.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Split each document into passages of about 120 words along its headings, keeping whole sentences and bullet points together.</li><li>Compared four ways of finding the right passage: BM25 keyword ranking, TF-IDF, LSA (dense vectors) and a hybrid of BM25 and LSA.</li><li>Added a &quot;decline&quot; rule: if the top passages don&#x27;t cover enough of the question, the bot says it couldn&#x27;t find the answer. I chose the threshold on the development set only.</li><li>Answered by quoting the best-matching sentences, so every word of an answer comes from a document, and cited the passages used.</li><li>Shipped it as a Python package, a FastAPI service and an in-browser demo, with a test that checks the browser and Python versions give identical answers.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/document-qa-chatbot/reports_figures_retrieval_comparison.png" alt="How often each method found the passage containing the answer" width="1200" height="600" loading="lazy"><figcaption>How often each method found the passage containing the answer</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>Classic keyword search (BM25) put the right passage first most often, but the hybrid gave more correct answers because its top passages were more varied.</li><li>Finding the right passage wasn&#x27;t the hard part: it was in the top 3 for every test question. Choosing the right sentence from it was.</li><li>The hardest off-topic question to decline was &quot;Which football team does he support?&quot;, because &quot;team&quot; and &quot;support&quot; appear in the documents with a different meaning.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/document-qa-chatbot/reports_figures_refusal_threshold.png" alt="Choosing when the bot should say &quot;I couldn&#x27;t find that&quot;" width="1050" height="600" loading="lazy"><figcaption>Choosing when the bot should say &quot;I couldn&#x27;t find that&quot;</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>I wrote both the documents and the questions, and the test set has only 25 questions, so these are rough figures rather than a benchmark. Modern embedding models would probably handle paraphrased questions better than LSA.</p>
         <h2>Recommendations</h2>
         <p>The bot can also pass the retrieved passages to a language model to write a fuller answer while keeping the citations. That&#x27;s the natural next step for longer, messier documents.</p>

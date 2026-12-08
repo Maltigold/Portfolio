@@ -54,19 +54,19 @@
         <ul class="tags tags--sm"><li>Python</li><li>pandas</li><li>NumPy</li><li>statsmodels</li><li>Matplotlib</li><li>seaborn</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>Buyers and sellers both want to know what a used car is worth. Before building any pricing model, I wanted to know how much of a car&#x27;s asking price comes down to two things everyone checks first: its mileage and its age.</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>402,005 AutoTrader adverts with 12 columns, including mileage, registration plate code, colour, make, model, condition (new or used), year of registration, price, body type and fuel type. The data was messy: over 33,000 adverts had no year of registration, almost 32,000 had no plate code, about 5,400 had no colour, and some values were clearly wrong, such as a registration year of 999 and a mileage of 999,999.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Filled missing mileage with the average for the same make and model, rather than one overall average.</li><li>Removed extreme prices and mileages with the interquartile range (IQR) rule.</li><li>Recovered missing registration years by decoding UK number plates: I loaded the number-plate age identifier tables and mapped codes such as &quot;61&quot; to 2011.</li><li>Filled missing colour and body type with the most common value, dropped adverts with no fuel type, and ended with 344,407 clean adverts.</li><li>Created an &quot;age of car&quot; feature, measured correlations with price, and fitted a linear regression of price on mileage and age.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/autotrader-car-prices/autotrader_corr.png" alt="Correlation of mileage and age with asking price" width="1350" height="540" loading="lazy"><figcaption>Correlation of mileage and age with asking price</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>Mileage has the strongest link with price (correlation −0.52), followed by age (−0.29).</li><li>Holding age constant, each extra 1,000 miles lowers the asking price by about £124. Holding mileage constant, each extra year lowers it by about £115.</li><li>Together, mileage and age explain 28% of the differences in asking price. The other 72% comes from things like make, model, body type and fuel type.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/autotrader-car-prices/autotrader_price_year.png" alt="Asking price against year of registration, with the fitted trend (sample of 1,000 adverts)" width="531" height="376" loading="lazy"><figcaption>Asking price against year of registration, with the fitted trend (sample of 1,000 adverts)</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>Two variables can only explain so much: an R² of 0.28 means this is a first step, not a pricing tool. Most adverts with no plate and no registration year were new cars, and they were given 2017, the most common year for used cars; the advert year would have been a better choice for new cars.</p>
-        <h2>Next steps</h2>
+        <h2>Future work</h2>
         <p>Add make, model, body type and fuel type to the model, model the logarithm of price so a mile matters more on a cheap car than an expensive one, and treat new and used cars separately.</p>
         <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/AutoTrader-Car-Sales-Adverts-Analysis-" target="_blank" rel="noopener">View the notebook <span aria-hidden="true">↗</span></a></div>
       </div>

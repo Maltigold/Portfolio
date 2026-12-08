@@ -54,17 +54,17 @@
         <ul class="tags tags--sm"><li>Python</li><li>statsmodels</li><li>Holt-Winters</li><li>SARIMA</li><li>scikit-learn</li><li>Power BI</li><li>Plotly</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>Many businesses plan next year by copying last year&#x27;s numbers. Is a statistical or machine learning model actually better, and by how much?</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>48 months of sales from the Sample Superstore dataset (January 2015 to December 2018), built from the order lines I had already cleaned in my sales dashboard project.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Set up a fair test: each model is trained only on the past and forecasts a full 12 months ahead, twice (forecasting 2017, then 2018). A random train/test split would have given falsely optimistic results.</li><li>Compared five models: two &quot;same month last year&quot; baselines, Holt-Winters, SARIMA and gradient boosting.</li><li>Scored them on average monthly error (MAPE), absolute error, and whether the yearly total was too high or too low.</li><li>Refitted the winner on all four years to forecast 2019, with an 80% range from 2,000 simulated futures, and built the results in Power BI.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/sales-demand-forecasting/reports_figures_backtest.png" alt="Backtest: each model&#x27;s forecast against what really happened" width="1650" height="690" loading="lazy"><figcaption>Backtest: each model&#x27;s forecast against what really happened</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>Holt-Winters won, cutting monthly error by 17% against the &quot;same month last year&quot; baseline.</li><li>More complex isn&#x27;t automatically better: SARIMA and gradient boosting both lost, and gradient boosting barely beat the baseline. With four years of data, a simple model with the right structure wins.</li><li>Monthly sales are noisy, but quarterly totals were forecast to within 12.7% on average, accurate enough for stock and staffing plans.</li><li>September, November and December bring in 43% of annual sales, so they need planning first.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/sales-demand-forecasting/reports_figures_forecast_2019.png" alt="The 2019 forecast with its 80% range" width="1650" height="690" loading="lazy"><figcaption>The 2019 forecast with its 80% range</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>Every model under-forecast during the 2017–2018 growth spurt, so the 2019 forecast is more likely to be too low than too high. Four years is a short history; the method matters more than the exact figure.</p>
         <h2>Recommendations</h2>
         <p>Use Holt-Winters for planning, treat the 2019 forecast as a floor rather than a ceiling, and plan stock and staffing for September to December first.</p>

@@ -54,17 +54,17 @@
         <ul class="tags tags--sm"><li>Power BI</li><li>DAX</li><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Plotly</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>Losing staff is expensive. HR wants to know what drives people to leave and where to act first, without building something that unfairly flags people for who they are.</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>The IBM HR Analytics Employee Attrition dataset: 1,470 fictional employees with 35 columns covering role, pay, tenure, travel, overtime and satisfaction surveys. 237 of them (16.1%) left. I removed three columns that were the same for everyone, and left three unexplained pay-rate columns out of the model because they don&#x27;t relate to actual income.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Explored attrition by role, pay, tenure, overtime and travel to find where the problem is concentrated.</li><li>Excluded age, gender and marital status from the model, because they are protected characteristics under the UK Equality Act 2010. The model can&#x27;t flag someone for being young or single.</li><li>Compared logistic regression with gradient boosting, and scored every employee with a model that never saw them during training.</li><li>Removed years at the company from the model after finding it was so closely tied to two other tenure columns that its effect flipped sign.</li><li>Built the dashboards in Power BI and on the web, where filters recalculate every chart and count staff currently at high risk.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/hr-attrition-analytics/reports_figures_drivers.png" alt="What raises and lowers the odds of leaving" width="1200" height="825" loading="lazy"><figcaption>What raises and lowers the odds of leaving</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>Overtime is the biggest driver: 30.5% of staff working overtime left, against 10.4% of those who don&#x27;t.</li><li>The first year is the danger zone: 34.9% of people with a year or less at the company left, against 8.1% after 10 years.</li><li>Sales Representatives (39.8%), Laboratory Technicians (23.9%) and HR (23.1%) leave far more often than the 16.1% average, and pay matters: under $3k a month, 28.6% left.</li><li>The simpler logistic regression beat gradient boosting and is easier to explain to HR. Its top 10% riskiest employees contain 41% of everyone who actually left.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/hr-attrition-analytics/powerbi_powerbi_screenshot.png" alt="The Power BI dashboard" width="754" height="421" loading="lazy"><figcaption>The Power BI dashboard</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>The data is fictional, created by IBM data scientists for teaching, so the patterns are illustrative rather than a real company&#x27;s results.</p>
         <h2>Recommendations</h2>
         <p>Review overtime in Sales and the labs first, strengthen onboarding and check-ins in the first 12 months, benchmark pay for Sales Representatives and Lab Technicians, and extend stock options to junior staff.</p>

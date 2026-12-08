@@ -54,19 +54,19 @@
         <ul class="tags tags--sm"><li>Python</li><li>Streamlit</li><li>pandas</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>Shoppers looking for African groceries often know one product they want but not what else is available. Could a small app suggest related products in a clear, visual way?</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>A catalogue of 10 everyday products (rice, beans, plantain, yam, tomato, chicken, spaghetti, Indomie noodles, Semovita and beef), each with a category, subcategory, price, short description and photo.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Built the product catalogue as a CSV file, with a photo for each product.</li><li>Built a Streamlit interface: choose a product from a list, press a button, and see recommendations as cards with a photo, category, price and description.</li><li>Kept the recommendation logic simple: the repository history shows it was switched to a rule that recommends up to three other products from the same category.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/african-food-recommendation-app/food_app.png" alt="The app recommending products similar to rice" width="1100" height="900" loading="lazy"><figcaption>The app recommending products similar to rice</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>For categories with several products the suggestions make sense: choosing rice suggests spaghetti, Indomie and Semovita.</li><li>With only 10 products, four categories hold a single item (beans, yam, chicken and beef), so those products get no suggestions at all.</li><li>The app shows how a recommendation idea can become something a shopper can click through, in one short Python file.</li></ul>
         
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>This is a prototype rather than a machine learning recommender: suggestions are random picks from the same category. Two bugs have since been fixed: product photos only loaded on Windows (the code expected lower-case file names), and prices were shown with a £ sign although the values are in naira.</p>
-        <h2>Next steps</h2>
+        <h2>Future work</h2>
         <p>Recommend by similarity of subcategory and description so every product gets suggestions, tidy the categories (chicken and beef sit in different ones), and deploy it publicly on Streamlit Community Cloud.</p>
         <div class="cta-row"><a class="btn btn--grad" href="https://github.com/Maltigold/Product-Recommendation-APP" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a></div>
       </div>

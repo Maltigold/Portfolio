@@ -54,17 +54,17 @@
         <ul class="tags tags--sm"><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>FastAPI</li><li>MLflow</li><li>Docker</li><li>GitHub Actions</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>About 1 in 4 customers in this telecom dataset leave. A retention offer, such as a discount, can keep some of them, but giving it to everyone is expensive. The real question isn&#x27;t &quot;who might churn?&quot; but &quot;who should get the offer?&quot;</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>The IBM Telco Customer Churn dataset: 7,043 customers and 21 columns covering contract, services, charges and tenure. Two issues needed fixing. TotalCharges was stored as text with 11 blanks, and all 11 were brand-new customers who hadn&#x27;t been billed yet, so I set them to 0 rather than dropping or averaging them. SeniorCitizen used 0/1 while every other yes/no column used &quot;Yes&quot;/&quot;No&quot;, so I made it consistent.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Compared logistic regression, random forest and XGBoost with 5-fold cross-validation.</li><li>Turned the business assumptions into money: an offer costs £50, a lost customer costs about £500, and an offer keeps 30% of customers who would otherwise leave.</li><li>Chose the decision threshold (0.53) that maximises that saving, using out-of-fold predictions so the test set was never used for tuning.</li><li>Explained every prediction with SHAP, so each customer comes with their top reasons.</li><li>Served the model with FastAPI, tracked experiments in MLflow, packaged it in Docker and tested it in GitHub Actions on every push.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/customer-churn-api/reports_figures_shap_summary.png" alt="What drives each prediction: SHAP values for the top features" width="1168" height="930" loading="lazy"><figcaption>What drives each prediction: SHAP values for the top features</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>Month-to-month contracts are the strongest warning sign; two-year contracts strongly protect against churn.</li><li>New customers are much more likely to leave, as are those with higher monthly charges, fibre internet, or no online security or tech support.</li><li>Targeting the model&#x27;s flagged customers saves £15.9k on 1,409 test customers, where offering everyone the discount would lose £14.4k.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/customer-churn-api/reports_figures_model_comparison.png" alt="Model comparison from cross-validation" width="1050" height="600" loading="lazy"><figcaption>Model comparison from cross-validation</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>Logistic regression scored almost exactly the same as XGBoost (ROC-AUC 0.8460 against 0.8463). I kept XGBoost because it edged ahead on both metrics and SHAP explains it exactly, but in production I would seriously consider the simpler model.</p>
         <h2>Recommendations</h2>
         <p>Move month-to-month customers onto annual contracts with an incentive, focus onboarding on the first months, and bundle online security and tech support for fibre customers.</p>

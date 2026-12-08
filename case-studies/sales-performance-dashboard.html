@@ -54,17 +54,17 @@
         <ul class="tags tags--sm"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Python</li><li>pandas</li><li>SQL</li><li>Plotly</li></ul>
       </aside>
       <div class="longread">
-        <h2>The question</h2>
+        <h2>Business problem</h2>
         <p>A US office-supplies retailer is growing, but is the growth profitable everywhere? Management needs to know which products, regions and pricing decisions make money, and which quietly lose it.</p>
-        <h2>The data</h2>
+        <h2>Data</h2>
         <p>The Sample Superstore dataset: 9,994 order lines from January 2015 to December 2018, covering 5,009 orders, 793 customers and 4 regions. The raw file turned out to be three spreadsheet tabs pasted into one (orders, regional managers and returns), so the first job was splitting them apart and checking the result: no duplicates, no missing values, and no orders shipped before they were placed.</p>
-        <h2>What I did</h2>
+        <h2>Approach</h2>
         <ol class="cs-steps"><li>Cleaned the data in Python and added ship days, margin, a returned flag and the regional manager to each order.</li><li>Reproduced every finding twice, in pandas and in SQL (CTEs and window functions), so the numbers can be trusted.</li><li>Built the dashboard in Power BI with DAX measures for sales, profit, margin, orders and return rate, plus slicers for category and region.</li><li>Built a web version with Plotly that recalculates every chart in the browser when you filter by year, region, category or segment.</li></ol>
         <figure class="cs-fig"><img src="../assets/case/sales-performance-dashboard/powerbi_powerbi_screenshot.png" alt="The Power BI dashboard" width="754" height="421" loading="lazy"><figcaption>The Power BI dashboard</figcaption></figure>
-        <h2>What I found</h2>
+        <h2>Key findings</h2>
         <ul><li>The business grew more profitable as it grew: sales up 51% and profit up 89% from 2015 to 2018.</li><li>Heavy discounting destroys profit. Orders with no discount run at a 29.5% margin, 21–40% discounts at −15.3%, and anything over 40% at −77.4%.</li><li>Tables, Bookcases and Supplies lose money, and losses are concentrated in Texas, Ohio, Pennsylvania and Illinois.</li><li>The West makes the most profit but returns 15.3% of its order lines, about three times the other regions. Central stalled in 2018 while every other region grew 18–33%.</li></ul>
         <figure class="cs-fig"><img src="../assets/case/sales-performance-dashboard/docs_screenshot.png" alt="The interactive web version" width="1300" height="1460" loading="lazy"><figcaption>The interactive web version</figcaption></figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>This is a public sample dataset, so the findings show the method rather than a real company&#x27;s results. Return rates are counted per order line, not per order value.</p>
         <h2>Recommendations</h2>
         <p>Cap discounts at 20% unless a promotion is approved, review pricing and supplier costs for Tables, and find out why West customers return so much more.</p>
