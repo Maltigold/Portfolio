@@ -88,6 +88,36 @@
     </div>
   </div>
 
+  <!-- WHAT I DO -->
+  <section class="section section--tight" id="focus" aria-labelledby="focus-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 id="focus-title">What I do</h2>
+        <p>Three kinds of work, from raw data to a model people can use.</p>
+      </div>
+      <div class="focusgrid">
+        <article class="focus focus--analyse reveal">
+          <h3>Analyse</h3>
+          <p>Turn messy business data into dashboards and clear answers that people act on.</p>
+          <ul class="tags tags--sm"><li>Power BI</li><li>SQL</li><li>Excel</li><li>Python</li></ul>
+          <p class="focus__see">See it in: <a href="case-studies/sales-performance-dashboard.html">sales dashboard</a> and <a href="case-studies/hr-attrition-analytics.html">HR attrition</a></p>
+        </article>
+        <article class="focus focus--model reveal">
+          <h3>Model</h3>
+          <p>Predict and forecast with machine learning, test it fairly and explain what drives each result.</p>
+          <ul class="tags tags--sm"><li>scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>Holt-Winters</li></ul>
+          <p class="focus__see">See it in: <a href="case-studies/customer-churn-api.html">churn prediction</a> and <a href="case-studies/sales-demand-forecasting.html">demand forecasting</a></p>
+        </article>
+        <article class="focus focus--deploy reveal">
+          <h3>Deploy</h3>
+          <p>Ship models as tested, containerised services that other people and systems can use.</p>
+          <ul class="tags tags--sm"><li>FastAPI</li><li>Docker</li><li>MLflow</li><li>GitHub Actions</li></ul>
+          <p class="focus__see">See it in: <a href="case-studies/customer-churn-api.html">churn API</a> and <a href="case-studies/document-qa-chatbot.html">document chatbot</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ABOUT BENTO -->
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
@@ -177,7 +207,7 @@
       <div class="projects">
 
         <article class="project reveal" data-cat="dashboard analysis">
-          <div class="project__visual">
+          <div class="project__visual has-video">
             <svg viewBox="0 0 320 180" role="img" aria-label="Mini dashboard with KPI tiles, monthly sales bars and a profit line">
               <g class="kpitile"><rect x="14" y="10" width="92" height="38" rx="8"/><rect x="114" y="10" width="92" height="38" rx="8"/><rect x="214" y="10" width="92" height="38" rx="8"/></g>
               <text class="kpinum" x="24" y="36">$2.30M</text><text class="kpinum" x="124" y="36">12.5%</text><text class="kpinum" x="224" y="36">8.0%</text>
@@ -185,6 +215,10 @@
               <g class="bars"><rect x="20" y="132" width="14" height="34" rx="2"/><rect x="40" y="146" width="14" height="20" rx="2"/><rect x="60" y="112" width="14" height="54" rx="2"/><rect x="80" y="126" width="14" height="40" rx="2"/><rect x="100" y="122" width="14" height="44" rx="2"/><rect x="120" y="118" width="14" height="48" rx="2"/><rect x="140" y="120" width="14" height="46" rx="2"/><rect x="160" y="110" width="14" height="56" rx="2"/><rect x="180" y="84" width="14" height="82" rx="2"/><rect x="200" y="100" width="14" height="66" rx="2"/><rect x="220" y="66" width="14" height="100" rx="2"/><rect x="240" y="78" width="14" height="88" rx="2"/><rect x="260" y="92" width="14" height="74" rx="2"/><rect x="280" y="70" width="14" height="96" rx="2"/></g>
               <polyline class="fit" fill="none" points="27,156 47,160 67,150 87,154 107,152 127,150 147,151 167,147 187,138 207,144 227,132 247,136 267,140 287,130"/>
             </svg>
+            <video class="project__video" muted loop playsinline preload="none" poster="assets/video/sales-dashboard.jpg" aria-hidden="true" tabindex="-1">
+              <source src="assets/video/sales-dashboard.mp4" type="video/mp4">
+            </video>
+            <span class="project__hint" aria-hidden="true">▶ Hover to preview</span>
           </div>
           <div class="project__body">
             <ul class="tags tags--sm"><li>Power BI</li><li>DAX</li><li>Python</li><li>SQL</li><li>Plotly</li></ul>
@@ -222,7 +256,7 @@
           </div>
         </article>
         <article class="project reveal" data-cat="ml app">
-          <div class="project__visual">
+          <div class="project__visual has-video">
             <svg viewBox="0 0 320 180" role="img" aria-label="Chat example: the question 'Which model had the lowest error?' is answered 'Holt-Winters cut forecast error by 17%', with a source chip pointing to the forecasting results">
               <rect x="76" y="14" width="230" height="30" rx="15" fill="#2F54EB"/>
               <text x="191" y="33" text-anchor="middle" style="fill:#fff;font:600 11.5px var(--body)">Which model had the lowest error?</text>
@@ -233,6 +267,10 @@
               <text x="98" y="138" text-anchor="middle" style="fill:#0E7490;font:500 10.5px var(--body)">Demand forecasting › Results</text>
               <text x="14" y="168" style="fill:rgba(0,0,0,.6);font:500 10.5px var(--body)">“Kubernetes?” → I couldn't find that in the documents.</text>
             </svg>
+            <video class="project__video" muted loop playsinline preload="none" poster="assets/video/chatbot.jpg" aria-hidden="true" tabindex="-1">
+              <source src="assets/video/chatbot.mp4" type="video/mp4">
+            </video>
+            <span class="project__hint" aria-hidden="true">▶ Hover to preview</span>
           </div>
           <div class="project__body">
             <ul class="tags tags--sm"><li>Python</li><li>RAG</li><li>BM25</li><li>FastAPI</li><li>JavaScript</li></ul>
@@ -247,7 +285,7 @@
         </article>
 
         <article class="project reveal" data-cat="ml analysis">
-          <div class="project__visual">
+          <div class="project__visual has-video">
             <svg viewBox="0 0 320 180" role="img" aria-label="Sales history line followed by a forecast with a shaded prediction interval">
               <g class="axis"><line x1="14" y1="166" x2="306" y2="166"/></g>
               <polygon class="band" points="212,120 226,140 240,86 254,104 268,104 282,58 296,40 296,92 282,104 268,132 254,132 240,118 226,156 212,146"/>
@@ -256,6 +294,10 @@
               <line class="divider" x1="208" y1="14" x2="208" y2="166"/>
               <text class="ax" x="24" y="26">actual</text><text class="ax" x="216" y="26">2019 forecast</text>
             </svg>
+            <video class="project__video" muted loop playsinline preload="none" poster="assets/video/forecasting.jpg" aria-hidden="true" tabindex="-1">
+              <source src="assets/video/forecasting.mp4" type="video/mp4">
+            </video>
+            <span class="project__hint" aria-hidden="true">▶ Hover to preview</span>
           </div>
           <div class="project__body">
             <ul class="tags tags--sm"><li>Power BI</li><li>Holt-Winters</li><li>SARIMA</li><li>scikit-learn</li></ul>
@@ -270,12 +312,16 @@
         </article>
 
         <article class="project reveal" data-cat="dashboard ml">
-          <div class="project__visual">
+          <div class="project__visual has-video">
             <svg viewBox="0 0 320 180" role="img" aria-label="Bar chart of attrition rate by job role with a company average line">
               <g class="ax"><text x="118" y="30" text-anchor="end">Sales Rep</text><text x="118" y="56" text-anchor="end">Lab Technician</text><text x="118" y="82" text-anchor="end">HR</text><text x="118" y="108" text-anchor="end">Sales Executive</text><text x="118" y="134" text-anchor="end">Scientist</text><text x="118" y="160" text-anchor="end">Manager</text></g>
               <g class="bars"><rect class="neg" x="126" y="18" width="172" height="16" rx="3"/><rect class="neg" x="126" y="44" width="103" height="16" rx="3"/><rect class="neg" x="126" y="70" width="100" height="16" rx="3"/><rect class="neg" x="126" y="96" width="76" height="16" rx="3"/><rect x="126" y="122" width="69" height="16" rx="3"/><rect x="126" y="148" width="21" height="16" rx="3"/></g>
               <line class="divider" x1="196" y1="10" x2="196" y2="170"/>
             </svg>
+            <video class="project__video" muted loop playsinline preload="none" poster="assets/video/hr-attrition.jpg" aria-hidden="true" tabindex="-1">
+              <source src="assets/video/hr-attrition.mp4" type="video/mp4">
+            </video>
+            <span class="project__hint" aria-hidden="true">▶ Hover to preview</span>
           </div>
           <div class="project__body">
             <ul class="tags tags--sm"><li>Power BI</li><li>DAX</li><li>Python</li><li>scikit-learn</li></ul>
@@ -406,43 +452,72 @@
           <div class="tl__card">
             <div class="tl__top"><h3>Lead Digital Consultant</h3><span class="date">Feb 2026 – now</span></div>
             <p class="org">Maltigold Solutions</p>
-            <p class="tl__desc">I lead client delivery at Maltigold Solutions, a UK digital solutions company that helps businesses and individuals work smarter. I work with every client directly, with no middlemen or call centres, from the first conversation to the finished result.</p>
+            <p class="tl__desc">I lead client delivery at Maltigold Solutions, a UK digital solutions company that helps businesses and individuals work smarter. I work with every client directly, from the first conversation to the finished result.</p>
             <ul class="tl__list">
-              <li><strong>Data analysis &amp; dashboards:</strong> turning business data into clear, actionable insight with Power BI, SQL and Python.</li>
-              <li><strong>AI automation:</strong> introducing intelligent tools and workflows that cut manual workload and improve efficiency.</li>
-              <li><strong>Website design:</strong> building modern, responsive websites that present brands professionally and turn visitors into clients.</li>
-              <li><strong>Digital marketing:</strong> SEO strategies and social media campaigns that drive visibility, engagement and growth.</li>
-              <li><strong>IT support:</strong> system setup, troubleshooting and reliable technical support for businesses of all sizes.</li>
-              <li><strong>Job application assistance:</strong> guiding people through every stage of the job search, from CV to interview.</li>
+              <li><strong>Data analysis &amp; dashboards:</strong> turning client business data into clear, actionable insight with Power BI, SQL and Python.</li>
+              <li><strong>AI automation:</strong> introducing intelligent tools and workflows that cut manual workload and improve operational efficiency.</li>
+              <li><strong>Websites &amp; digital marketing:</strong> building modern, responsive websites and running SEO and social media campaigns that drive visibility and growth.</li>
+              <li><strong>IT support:</strong> system setup, configuration and troubleshooting for businesses.</li>
             </ul>
+            <ul class="tags tags--sm tl__tags"><li>Power BI</li><li>SQL</li><li>Python</li><li>AI automation</li><li>Web design</li><li>SEO</li></ul>
           </div>
         </li>
         <li class="reveal">
           <div class="tl__card">
             <div class="tl__top"><h3>Data Analyst</h3><span class="date">May 2025 – Feb 2026</span></div>
             <p class="org">GSM Automotive</p>
-            <p>Built Power BI dashboards on ERP and production data and automated reporting with Python and Power Query, cutting manual workload by 30%.</p>
+            <ul class="tl__list">
+              <li>Collected, cleaned and analysed large ERP and production datasets with SQL, Excel and Power BI, improving data accuracy and reporting efficiency by 25%.</li>
+              <li>Built interactive dashboards for management, increasing operational efficiency by 20%.</li>
+              <li>Automated recurring reporting and validation with Python and Power Query, cutting manual workload by 30%.</li>
+              <li>Monitored KPIs with cross-functional teams and spotted trends that supported a 15% improvement in production performance.</li>
+            </ul>
+            <ul class="tags tags--sm tl__tags"><li>SQL</li><li>Excel</li><li>Power BI</li><li>Python</li><li>Power Query</li><li>ERP data</li></ul>
           </div>
         </li>
         <li class="reveal">
           <div class="tl__card">
             <div class="tl__top"><h3>Data Science virtual experience</h3><span class="date">Oct 2024</span></div>
             <p class="org">British Airways via Forage</p>
-            <p>Scraped and cleaned customer reviews and built a Random Forest model predicting purchase behaviour with 89% accuracy.</p>
+            <ul class="tl__list">
+              <li>Scraped and cleaned customer reviews with Python (BeautifulSoup, Scrapy).</li>
+              <li>Built a Random Forest model predicting customer purchase behaviour with 89% accuracy.</li>
+            </ul>
+            <ul class="tags tags--sm tl__tags"><li>Python</li><li>BeautifulSoup</li><li>Scrapy</li><li>Random Forest</li></ul>
           </div>
         </li>
         <li class="reveal">
           <div class="tl__card">
             <div class="tl__top"><h3>Customer Service Analyst</h3><span class="date">Oct 2023 – May 2025</span></div>
             <p class="org">Superdrug</p>
-            <p>KPI dashboards in Power BI, Tableau and SQL that improved response times by 30% and cut recurring complaints by 15%.</p>
+            <ul class="tl__list">
+              <li>Analysed customer data from surveys, CRM and service logs, lifting satisfaction scores by 20% and reducing recurring complaints by 15%.</li>
+              <li>Built and maintained KPI dashboards in Power BI, Tableau and SQL, improving response times by 30%.</li>
+              <li>Worked with cross-functional teams to close service gaps, reducing service issues by 25%.</li>
+            </ul>
+            <ul class="tags tags--sm tl__tags"><li>Power BI</li><li>Tableau</li><li>SQL</li><li>CRM data</li><li>KPI reporting</li></ul>
           </div>
         </li>
         <li class="reveal">
           <div class="tl__card">
             <div class="tl__top"><h3>Data Analyst</h3><span class="date">Aug 2020 – Sep 2022</span></div>
             <p class="org">Stellar Beverages</p>
-            <p>Sales and HR analysis in SQL and Excel, plus Power BI dashboards with DAX, informing strategy behind a 65% revenue increase.</p>
+            <ul class="tl__list">
+              <li>Ran end-to-end analysis of sales and HR data with SQL and advanced Excel, informing product strategy that contributed to a 65% increase in revenue and improved staff retention.</li>
+              <li>Developed Power BI dashboards with DAX and data modelling, improving data visibility and decision-making efficiency by 25%.</li>
+            </ul>
+            <ul class="tags tags--sm tl__tags"><li>SQL</li><li>Advanced Excel</li><li>Power BI</li><li>DAX</li><li>Data modelling</li></ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="tl__card">
+            <div class="tl__top"><h3>Account Officer</h3><span class="date">Jan 2020 – Jul 2020</span></div>
+            <p class="org">Access Bank Plc</p>
+            <ul class="tl__list">
+              <li>Managed accounts payable and receivable, achieving a 98% on-time payment rate and reducing outstanding receivables by 15%.</li>
+              <li>Prepared monthly financial analysis and reports, improving reporting accuracy.</li>
+            </ul>
+            <ul class="tags tags--sm tl__tags"><li>Financial analysis</li><li>Financial reporting</li><li>Accounts payable &amp; receivable</li></ul>
           </div>
         </li>
       </ol>
@@ -521,6 +596,11 @@
 <footer class="footer">
   <div class="wrap footer__inner">
     <p>© <span id="year">2026</span> Temitope Abisola.</p>
+    <nav class="footer__links" aria-label="Find me online">
+      <a href="https://github.com/Maltigold" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/temitopeabisola" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:abisolatemitope38@gmail.com">Email</a>
+    </nav>
     <a href="#top" class="totop" aria-label="Back to top">↑</a>
   </div>
 </footer>
@@ -615,6 +695,19 @@
     } finally {
       btn.disabled = false; btn.textContent = 'Send message';
     }
+  });
+
+  // Project cards: play the demo preview while the card is hovered or focused
+  const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.project').forEach(card => {
+    const video = card.querySelector('.project__video');
+    if (!video || !motionOK) return;
+    const play = () => { card.classList.add('is-playing'); video.play().catch(() => {}); };
+    const stop = () => { card.classList.remove('is-playing'); video.pause(); video.currentTime = 0; };
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focusin', play);
+    card.addEventListener('focusout', e => { if (!card.contains(e.relatedTarget)) stop(); });
   });
 }
 </script>
