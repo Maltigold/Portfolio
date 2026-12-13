@@ -267,6 +267,17 @@ a { color: var(--cyan); }
 .skillcard { padding: 1.4rem 1.5rem; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--stroke); }
 .skillcard h3 { font-size: 1.02rem; margin-bottom: .9rem; }
 .skillcard .tags { margin: 0; }
+.tags li.tag--primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+.taglevel { margin-left: .35rem; padding: .05rem .45rem; border-radius: 999px; background: rgba(255,255,255,.22); font-size: .78em; font-weight: 500; }
+.modules { margin-top: 1rem; }
+.modules summary { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; list-style: none; font-weight: 600; color: var(--blue); }
+.modules summary::-webkit-details-marker { display: none; }
+.modules summary::after { content: "▾"; font-size: .85em; transition: transform .2s; }
+.modules[open] summary::after { transform: rotate(180deg); }
+.modules .when-open, .modules[open] .when-closed { display: none; }
+.modules[open] .when-open { display: inline; }
+.modules .tags { margin-top: .8rem; }
+@media (prefers-reduced-motion: reduce) { .modules summary::after { transition: none; } }
 .edugrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .educard { padding: 1.5rem 1.7rem; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--stroke); }
 .edu__desc { margin-top: .6rem; color: var(--muted); font-size: 1rem; }
